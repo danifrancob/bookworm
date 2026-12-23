@@ -1,40 +1,28 @@
 <?php
 declare(strict_types=1);
+
 require __DIR__ . '/logica/bootstrap.php';
 
-$route = $_GET['route'] ?? '';
-if (!is_string($route) || $route === '') {
-    $requestPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/';
-    $basePath = app_base_path();
-    if ($basePath !== '' && ($requestPath === $basePath || str_starts_with($requestPath, $basePath . '/'))) {
-        $requestPath = substr($requestPath, strlen($basePath));
+$ruta = $_GET['ruta'] ?? '';
+if (!is_string($ruta) || $ruta === '') {
+    $solicitada = parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/';
+    $base = ruta_base();
+    if ($base !== '' && str_starts_with($solicitada, $base)) {
+        $solicitada = substr($solicitada, strlen($base));
     }
-    $route = trim($requestPath, '/');
-    if ($route === 'index.php') {
-        $route = '';
-    }
+    $ruta = trim($solicitada, '/');
+    if ($ruta === 'index.php') $ruta = '';
 }
 
-if ($route === 'api') {
-    require __DIR__ . '/logica/api.php';
-    exit;
-}
-
-$routes = [
-    '' => 'home',
-    'catalog' => 'catalog',
-    'login' => 'login',
-    'signup' => 'signup',
-    'loans' => 'loans',
-    'profile' => 'profile',
-    'edit-profile' => 'edit-profile',
-];
-
-if (!isset($routes[$route])) {
+$rutas = ['' => 'inicio', 'catalogo' => 'catalogo', 'prestamos' => 'prestamos', 'acceso' => 'acceso', 'registro' => 'registro', 'salir' => 'salir'];
+if (!isset($rutas[$ruta])) {
     http_response_code(404);
-    $page = 'home';
+    $vista = 'no-encontrado';
 } else {
-    $page = $routes[$route];
+    $vista = $rutas[$ruta];
 }
 
-render_page($page);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    procesar_formulario($vista);
+}
+mostrar_pagina($vista);

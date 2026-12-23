@@ -305,30 +305,25 @@ https://
 URL GitHub
 https://
 Mètode autenticació
-☐ Usuari / Contrasenya ☐ OAuth 
-☐ Altre (especificar):
+☐ Usuari / Contrasenya
 Mètode autorització
-☐ Per codi  ☐ RLS 
-☐ Altre (especificar):
+☐ RLS 
 Seguretat dades
 ☐ A capa presentació ☐ A capa de negoci ☐ A capa de persistència
 Model navegació
-☐ MPA ☐ SPA
+☐ MPA
 Model renderització
-☐ SSR ☐ CSR
+☐ SSR
 Accés persistència
-☐ DAO ☐ API REST
+☐ API REST
 Accés a negoci
 ☐ API REST
 Desplegament
-☐ InfinityFree ☐ AWS 
-☐ Altre (especificar):
+☐ InfinityFree 
 Control de versions
-☐ GitHub 
-☐ Altre (especificar):
+☐ GitHub
 Usabilitat
-☐Prevenció error ☐ Feedback usuari 
-☐ Altre (especificar):
+☐Prevenció error ☐ Feedback usuari
 
 
 
