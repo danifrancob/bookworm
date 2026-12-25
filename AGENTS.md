@@ -8,7 +8,7 @@
 
 # Interview
 - El idioma del codigo y web es español
-- Cuando requieras una decision arquitectural revisa los archivos en la carpeta /materiales, concretamente enunciado.md
+- Cuando requieras una decision arquitectural revisa los archivos en la carpeta /_materiales, concretamente enunciado.md
 - teoria.md se usa como material para saber a que nos referimos en conceptos
 
 

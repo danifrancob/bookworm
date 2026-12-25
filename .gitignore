@@ -1,4 +1,7 @@
 /config/local.php
 .env
+.env.*
+!.env.example
 secrets.txt
 .DS_Store
+vendor/

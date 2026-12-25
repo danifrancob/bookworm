@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<Files "secrets.txt">
+    Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(logica|persistencia|config|database|presentacion/vistas)(/|$) - [F,L,NC]
+
+    RewriteRule ^(catalog|login|signup|loans|profile|edit-profile)\.php$ $1 [R=301,L,NC]
+    RewriteRule ^api\.php$ index.php?route=api [QSA,L,NC]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^api/?$ index.php?route=api [QSA,L,NC]
+    RewriteRule ^(catalog|login|signup|loans|profile|edit-profile)/?$ index.php?route=$1 [QSA,L,NC]
+    RewriteRule ^$ index.php [QSA,L]
+    RewriteRule ^ index.php?route=not-found [QSA,L]
+</IfModule>

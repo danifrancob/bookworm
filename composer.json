@@ -1,0 +1,14 @@
+{
+  "name": "bookworm/biblioteca",
+  "description": "Aplicación SSR de biblioteca comunitaria en PHP y Supabase PostgreSQL",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*"
+  },
+  "scripts": {
+    "verify:database": "php scripts/verificar_integracion.php"
+  }
+}

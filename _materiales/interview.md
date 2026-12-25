@@ -1,0 +1,7 @@
+La idea de separar el documento (la obra) del ejemplar (la copia concreta) es muy acertada, y el prototipo tiene una identidad visual muy marcada. Un detalle de forma: en la portada falta el nombre de una de las personas del grupo.
+
+La descripción, sin embargo, no acaba de encajar con la aplicación: habláis de acercar la lectura al público joven, pero lo que hace la app es gestionar préstamos de libros entre usuarios. Conviene que el problema describa exactamente lo que resuelve. En el alcance, desglosad el objetivo general en objetivos concretos, añadid los mensajes de éxito y error como requisito (es obligatorio) y revisad la redacción ("Inicio de sesión" tiene el texto del perfil).
+
+En la base de datos, a Préstamos le falta la clave foránea del ejemplar, e id_categoria cuelga de Préstamos cuando debería estar en Documentos. Indicad también las cardinalidades en el diagrama y qué pasa al eliminar cada registro. En la arquitectura, añadid la protección contra XSS (el JavaScript pinta datos de la API) y revisad una incoherencia: habláis de consultas SQL parametrizadas, pero os comunicáis con Supabase por API REST.
+
+En los prototipos, el diseño vintage es original, pero está muy cargado y los menús cambian entre pantallas; para la usabilidad, mejor que sean consistentes. Está pensado solo para ordenador, y adaptarlo a móvil será un reto. Sobre todo, falta la mitad de la app: quien presta (publicar un libro, aceptar una solicitud, registrar la devolución). Os recomendamos separar los prototipos por rol para verlo claro.
