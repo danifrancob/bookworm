@@ -5,3 +5,8 @@
 secrets.txt
 .DS_Store
 vendor/
+_Bookworm-Jian/
+_database/
+_materiales/
+_old_project/
+_supabase/
