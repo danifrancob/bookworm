@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class SupabaseRestClient
+class SupabaseRestClient
 {
     private string $baseUrl;
     private string $apiKey;

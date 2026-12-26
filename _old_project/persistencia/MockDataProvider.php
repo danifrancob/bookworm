@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class MockDataProvider
+class MockDataProvider
 {
     public static function catalog(): array
     {
@@ -13,7 +11,7 @@ final class MockDataProvider
                 'author' => 'Isabel Allende',
                 'genre' => 'Ficción',
                 'description' => 'La historia de la familia Trueba a través de varias generaciones, entre recuerdos, amores y cambios sociales.',
-                'cover_url' => 'assets/books/covers/la-casa-de-los-espiritus.png',
+                'cover_url' => 'recursos/libros/portadas/casa-de-los-espiritus.png',
             ],
             [
                 'id' => '20000000-0000-4000-8000-000000000002',
@@ -22,7 +20,7 @@ final class MockDataProvider
                 'author' => 'Coco Mellors',
                 'genre' => 'Ficción',
                 'description' => 'Tres hermanas afrontan el duelo, los vínculos familiares y la búsqueda de un nuevo comienzo.',
-                'cover_url' => 'assets/books/covers/blue-sisters.png',
+                'cover_url' => 'recursos/libros/portadas/hermanas-blue.png',
             ],
             [
                 'id' => '20000000-0000-4000-8000-000000000003',
@@ -31,7 +29,7 @@ final class MockDataProvider
                 'author' => 'Sally Rooney',
                 'genre' => 'Romance',
                 'description' => 'Una historia sobre la relación entre Marianne y Connell, sus encuentros y sus diferencias.',
-                'cover_url' => 'assets/books/covers/normal-people.png',
+                'cover_url' => 'recursos/libros/portadas/gente-normal.png',
             ],
             [
                 'id' => '20000000-0000-4000-8000-000000000004',
@@ -40,7 +38,7 @@ final class MockDataProvider
                 'author' => 'Dolly Alderton',
                 'genre' => 'No ficción',
                 'description' => 'Recuerdos y reflexiones sobre la amistad, el amor y la llegada a la vida adulta.',
-                'cover_url' => 'assets/books/covers/todo-lo-que-se-del-amor.png',
+                'cover_url' => 'recursos/libros/portadas/todo-lo-que-se-del-amor.png',
             ],
             [
                 'id' => '20000000-0000-4000-8000-000000000005',
@@ -49,7 +47,7 @@ final class MockDataProvider
                 'author' => 'Emily Austin',
                 'genre' => 'Ficción',
                 'description' => 'Una novela sobre la ansiedad, las relaciones y la búsqueda de un lugar en el mundo.',
-                'cover_url' => 'assets/books/covers/vamos-a-morir-todos.png',
+                'cover_url' => 'recursos/libros/portadas/vamos-a-morir-todos.png',
             ],
             [
                 'id' => '20000000-0000-4000-8000-000000000006',
@@ -58,7 +56,7 @@ final class MockDataProvider
                 'author' => 'Jane Austen',
                 'genre' => 'Clásicos',
                 'description' => 'Elizabeth Bennet y Fitzwilliam Darcy superan malentendidos, expectativas sociales y prejuicios.',
-                'cover_url' => 'assets/books/covers/pride-and-prejudice.png',
+                'cover_url' => 'recursos/libros/portadas/orgullo-y-prejuicio.png',
             ],
         ];
 
@@ -84,7 +82,7 @@ final class MockDataProvider
                 'id' => '40000000-0000-4000-8000-000000000001',
                 'title' => 'La biblioteca de la medianoche',
                 'author' => 'Matt Haig',
-                'cover_url' => 'assets/books/covers/blue-sisters.png',
+                'cover_url' => 'recursos/libros/portadas/hermanas-blue.png',
                 'borrowed_days_ago' => 8,
                 'days_until_due' => 4,
                 'status' => 'active',
@@ -94,7 +92,7 @@ final class MockDataProvider
                 'id' => '40000000-0000-4000-8000-000000000002',
                 'title' => 'El jardín de los secretos',
                 'author' => 'Clara Martín',
-                'cover_url' => 'assets/books/covers/normal-people.png',
+                'cover_url' => 'recursos/libros/portadas/gente-normal.png',
                 'borrowed_days_ago' => 5,
                 'days_until_due' => 9,
                 'status' => 'active',
@@ -104,7 +102,7 @@ final class MockDataProvider
                 'id' => '40000000-0000-4000-8000-000000000003',
                 'title' => 'Pequeñas cosas bellas',
                 'author' => 'Cheryl Strayed',
-                'cover_url' => 'assets/books/covers/todo-lo-que-se-del-amor.png',
+                'cover_url' => 'recursos/libros/portadas/todo-lo-que-se-del-amor.png',
                 'borrowed_days_ago' => 40,
                 'days_until_due' => -12,
                 'returned_days_ago' => 16,
@@ -115,7 +113,7 @@ final class MockDataProvider
                 'id' => '40000000-0000-4000-8000-000000000004',
                 'title' => 'La casa en la colina',
                 'author' => 'Emma Donoghue',
-                'cover_url' => 'assets/books/covers/la-casa-de-los-espiritus.png',
+                'cover_url' => 'recursos/libros/portadas/casa-de-los-espiritus.png',
                 'borrowed_days_ago' => 80,
                 'days_until_due' => -52,
                 'returned_days_ago' => 56,

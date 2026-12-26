@@ -1,6 +1,4 @@
 <?php
-declare(strict_types=1);
-
 define('PROJECT_ROOT', dirname(__DIR__));
 
 spl_autoload_register(static function (string $className): void {
@@ -18,7 +16,7 @@ spl_autoload_register(static function (string $className): void {
     }
 });
 
-$configuration = require PROJECT_ROOT . '/config/app.php';
+$configuration = require PROJECT_ROOT . '/configuracion/app.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     ini_set('session.use_strict_mode', '1');
@@ -46,7 +44,7 @@ function app_configuration(): array
 
 function app_base_path(): string
 {
-    $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+    $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/entrada.php'));
     $directory = dirname($scriptName);
     return $directory === '/' || $directory === '.' ? '' : rtrim($directory, '/');
 }
@@ -113,17 +111,17 @@ function render_page(string $page): void
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Cache-Control: no-store');
-    $allowedPages = ['home', 'catalog', 'login', 'signup', 'loans', 'profile', 'edit-profile'];
+    $allowedPages = ['home', 'catalog', 'inicio_sesion', 'signup', 'loans', 'profile', 'edit-profile'];
     if (!in_array($page, $allowedPages, true)) {
         http_response_code(404);
         $page = 'home';
     }
     if (in_array($page, ['loans', 'profile', 'edit-profile'], true) && current_user() === null) {
-        header('Location: ' . app_base_path() . '/index.php?route=login&return=' . rawurlencode($page === 'loans' ? 'loans' : 'profile'));
+        header('Location: ' . app_base_path() . '/entrada.php?route=login&return=' . rawurlencode($page === 'loans' ? 'loans' : 'profile'));
         exit;
     }
-    if (in_array($page, ['login', 'signup'], true) && current_user() !== null) {
-        header('Location: ' . app_base_path() . '/index.php');
+    if (in_array($page, ['inicio_sesion', 'signup'], true) && current_user() !== null) {
+        header('Location: ' . app_base_path() . '/entrada.php');
         exit;
     }
     $user = current_user();

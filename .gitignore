@@ -1,12 +1,10 @@
-/config/local.php
+/configuracion/local.php
 .env
 .env.*
-!.env.example
 secrets.txt
 .DS_Store
 vendor/
 _bookworm-jian/
-_database/
 _materiales/
 _old_project/
 _supabase/

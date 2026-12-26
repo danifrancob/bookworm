@@ -10,7 +10,7 @@
   <meta name="description" content="Bookworm, una biblioteca digital comunitaria para compartir historias.">
   <meta name="csrf-token" content="<?= $csrfToken ?>">
   <title>Bookworm</title>
-  <link rel="stylesheet" href="<?= htmlspecialchars($presentationPath, ENT_QUOTES, 'UTF-8') ?>/css/styles.css?v=<?= filemtime(PROJECT_ROOT . '/presentacion/css/styles.css') ?>">
+  <link rel="stylesheet" href="<?= htmlspecialchars($presentationPath, ENT_QUOTES, 'UTF-8') ?>/estilos/estilos.css?v=<?= filemtime(PROJECT_ROOT . '/presentacion/css/estilos.css') ?>">
   <style>
     button,input { font: inherit; }
     button { cursor: pointer; }
@@ -29,6 +29,6 @@
 </head>
 <body>
   <div id="app" data-page="<?= $pageName ?>" data-base-url="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" data-authenticated="<?= $isAuthenticated ? 'true' : 'false' ?>" data-user-name="<?= $userName ?>" data-user-email="<?= $userEmail ?>" data-user-registered="<?= $userRegisteredAt ?>" data-user-genres="<?= $userGenres ?>"></div>
-  <script src="<?= htmlspecialchars($presentationPath, ENT_QUOTES, 'UTF-8') ?>/js/app.js?v=<?= filemtime(PROJECT_ROOT . '/presentacion/js/app.js') ?>" defer></script>
+  <script src="<?= htmlspecialchars($presentationPath, ENT_QUOTES, 'UTF-8') ?>/javascript/aplicacion.js?v=<?= filemtime(PROJECT_ROOT . '/presentacion/js/aplicacion.js') ?>" defer></script>
 </body>
 </html>

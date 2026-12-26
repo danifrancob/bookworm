@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class UserDao implements UserRepository
+class UserDao implements UserRepository
 {
     public function __construct(private SupabaseRestClient $client)
     {

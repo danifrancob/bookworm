@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class ProfileService
+class ProfileService
 {
     private const ALLOWED_CATEGORIES = ['Ficción', 'Romance', 'Clásicos', 'Fantasía', 'Misterio', 'No ficción'];
 

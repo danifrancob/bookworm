@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class LibraryService
+class LibraryService
 {
     public function __construct(private LibraryRepository $library)
     {

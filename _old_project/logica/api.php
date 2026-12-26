@@ -1,5 +1,4 @@
 <?php
-declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
 
 try {
@@ -22,7 +21,7 @@ try {
             $_SESSION['user'] = $user;
             send_json(['user' => $user, 'csrfToken' => request_csrf_token()], 201);
 
-        case 'login':
+        case 'inicio_sesion':
             $user = ServiceFactory::auth()->authenticate(
                 (string) ($request['email'] ?? ''),
                 (string) ($request['password'] ?? '')
@@ -32,7 +31,7 @@ try {
             $_SESSION['user'] = $user;
             send_json(['user' => $user, 'csrfToken' => request_csrf_token()]);
 
-        case 'logout':
+        case 'cerrar_sesion':
             unset($_SESSION['user']);
             session_regenerate_id(true);
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));

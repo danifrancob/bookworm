@@ -1,11 +1,9 @@
 <?php
-declare(strict_types=1);
-
-final class ServiceFactory
+class ServiceFactory
 {
-    public static function auth(): AuthService
+    public static function auth(): ServicioAutenticacion
     {
-        return new AuthService(self::users());
+        return new ServicioAutenticacion(self::users());
     }
 
     public static function users(): UserRepository

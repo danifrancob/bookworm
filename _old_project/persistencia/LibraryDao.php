@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class LibraryDao implements LibraryRepository
+class LibraryDao implements LibraryRepository
 {
     public function __construct(private SupabaseRestClient $client)
     {

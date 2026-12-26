@@ -1,6 +1,4 @@
 <?php
-declare(strict_types=1);
-
 interface LibraryRepository
 {
     public function listAvailableCopies(): array;

@@ -1,6 +1,4 @@
 <?php
-declare(strict_types=1);
-
 interface UserRepository
 {
     public function findByEmail(string $email): ?array;

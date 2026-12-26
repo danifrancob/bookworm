@@ -1,5 +1,5 @@
--- Carga idempotente del catálogo visible en presentation/assets/books/covers.
--- Ejecutar desde el SQL Editor de Supabase.
+-- Carga idempotente del catálogo visible en presentacion/assets/libros/portadas.
+-- Ejecutar en PostgreSQL después de cargar esquema.sql.
 
 ALTER TABLE public.documentos
     ADD COLUMN IF NOT EXISTS portada_url text;
@@ -14,12 +14,12 @@ ON CONFLICT (nombre) DO NOTHING;
 INSERT INTO public.documentos (categoria_id, titulo, autor, descripcion, portada_url)
 SELECT categoria.id, libro.titulo, libro.autor, libro.descripcion, libro.portada_url
 FROM (VALUES
-    ('La casa de los espíritus', 'Isabel Allende', 'Ficción', 'Historia de la familia Trueba a través de varias generaciones, entre memoria, amor y cambios sociales.', 'presentation/assets/books/covers/la-casa-de-los-espiritus.png'),
-    ('Las hermanas Blue', 'Coco Mellors', 'Ficción', 'Tres hermanas afrontan el duelo, sus vínculos familiares y la búsqueda de un nuevo comienzo.', 'presentation/assets/books/covers/blue-sisters.png'),
-    ('Gente normal', 'Sally Rooney', 'Romance', 'Marianne y Connell exploran su relación a lo largo de los años y sus diferencias sociales.', 'presentation/assets/books/covers/normal-people.png'),
-    ('Todo lo que sé sobre el amor', 'Dolly Alderton', 'No ficción', 'Memorias y reflexiones sobre la amistad, el amor y la vida adulta.', 'presentation/assets/books/covers/todo-lo-que-se-del-amor.png'),
-    ('Vamos a morir todos', 'Emily Austin', 'Ficción', 'Una novela sobre la ansiedad, las relaciones y la búsqueda de un lugar en el mundo.', 'presentation/assets/books/covers/vamos-a-morir-todos.png'),
-    ('Orgullo y prejuicio', 'Jane Austen', 'Clásicos', 'Elizabeth Bennet y Fitzwilliam Darcy superan malentendidos, expectativas y prejuicios.', 'presentation/assets/books/covers/pride-and-prejudice.png')
+    ('La casa de los espíritus', 'Isabel Allende', 'Ficción', 'Historia de la familia Trueba a través de varias generaciones, entre memoria, amor y cambios sociales.', 'presentacion/assets/libros/portadas/casa-de-los-espiritus.png'),
+    ('Las hermanas Blue', 'Coco Mellors', 'Ficción', 'Tres hermanas afrontan el duelo, sus vínculos familiares y la búsqueda de un nuevo comienzo.', 'presentacion/assets/libros/portadas/hermanas-blue.png'),
+    ('Gente normal', 'Sally Rooney', 'Romance', 'Marianne y Connell exploran su relación a lo largo de los años y sus diferencias sociales.', 'presentacion/assets/libros/portadas/gente-normal.png'),
+    ('Todo lo que sé sobre el amor', 'Dolly Alderton', 'No ficción', 'Memorias y reflexiones sobre la amistad, el amor y la vida adulta.', 'presentacion/assets/libros/portadas/todo-lo-que-se-del-amor.png'),
+    ('Vamos a morir todos', 'Emily Austin', 'Ficción', 'Una novela sobre la ansiedad, las relaciones y la búsqueda de un lugar en el mundo.', 'presentacion/assets/libros/portadas/vamos-a-morir-todos.png'),
+    ('Orgullo y prejuicio', 'Jane Austen', 'Clásicos', 'Elizabeth Bennet y Fitzwilliam Darcy superan malentendidos, expectativas y prejuicios.', 'presentacion/assets/libros/portadas/orgullo-y-prejuicio.png')
 ) AS libro(titulo, autor, categoria, descripcion, portada_url)
 JOIN public.categorias AS categoria ON categoria.nombre = libro.categoria
 WHERE NOT EXISTS (
@@ -29,12 +29,12 @@ WHERE NOT EXISTS (
 UPDATE public.documentos AS documento
 SET portada_url = libro.portada_url
 FROM (VALUES
-    ('La casa de los espíritus', 'presentation/assets/books/covers/la-casa-de-los-espiritus.png'),
-    ('Las hermanas Blue', 'presentation/assets/books/covers/blue-sisters.png'),
-    ('Gente normal', 'presentation/assets/books/covers/normal-people.png'),
-    ('Todo lo que sé sobre el amor', 'presentation/assets/books/covers/todo-lo-que-se-del-amor.png'),
-    ('Vamos a morir todos', 'presentation/assets/books/covers/vamos-a-morir-todos.png'),
-    ('Orgullo y prejuicio', 'presentation/assets/books/covers/pride-and-prejudice.png')
+    ('La casa de los espíritus', 'presentacion/assets/libros/portadas/casa-de-los-espiritus.png'),
+    ('Las hermanas Blue', 'presentacion/assets/libros/portadas/hermanas-blue.png'),
+    ('Gente normal', 'presentacion/assets/libros/portadas/gente-normal.png'),
+    ('Todo lo que sé sobre el amor', 'presentacion/assets/libros/portadas/todo-lo-que-se-del-amor.png'),
+    ('Vamos a morir todos', 'presentacion/assets/libros/portadas/vamos-a-morir-todos.png'),
+    ('Orgullo y prejuicio', 'presentacion/assets/libros/portadas/orgullo-y-prejuicio.png')
 ) AS libro(titulo, portada_url)
 WHERE documento.titulo = libro.titulo
   AND documento.portada_url IS DISTINCT FROM libro.portada_url;

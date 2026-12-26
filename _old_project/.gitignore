@@ -1,4 +1,4 @@
-/config/local.php
+/configuracion/local.php
 .env
 secrets.txt
 .DS_Store

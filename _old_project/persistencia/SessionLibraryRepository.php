@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class SessionLibraryRepository implements LibraryRepository
+class SessionLibraryRepository implements LibraryRepository
 {
     public function listAvailableCopies(): array
     {

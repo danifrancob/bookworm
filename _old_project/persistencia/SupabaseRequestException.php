@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
-
-final class SupabaseRequestException extends RuntimeException
+class SupabaseRequestException extends RuntimeException
 {
     public function __construct(public readonly int $statusCode)
     {
