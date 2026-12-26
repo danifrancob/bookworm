@@ -27,11 +27,11 @@ $correo = $perfil['correo'] ?? (string) ($usuarioSesion['correo'] ?? '');
     <script src="<?= escapar(url_recurso('presentacion/js/usuarios.js')) ?>" defer></script>
 </head>
 <body class="pagina-perfil">
-    <img class="fondo-perfil" src="<?= escapar(url_recurso('presentacion/assets/fondos/libro-abierto-perfil.jpg')) ?>" alt="">
+    <img class="fondo-perfil" src="<?= escapar(url_recurso('presentacion/assets/backgrounds/profile-open-book.jpg')) ?>" alt="">
 
     <header class="navegacion-marca">
         <a class="marca" href="<?= escapar(url('inicio')) ?>">
-            <img src="<?= escapar(url_recurso('presentacion/assets/logotipos/logotipo-bookworm-pluma-marron.png')) ?>" alt="">
+            <img src="<?= escapar(url_recurso('presentacion/assets/logos/bookworm-quill-mark-brown.png')) ?>" alt="">
             <span>Bookworm</span>
         </a>
         <nav aria-label="Navegación principal">
@@ -59,7 +59,7 @@ $correo = $perfil['correo'] ?? (string) ($usuarioSesion['correo'] ?? '');
 
         <section class="tarjeta-perfil">
             <div class="encabezado-perfil">
-                <img src="<?= escapar(url_recurso('presentacion/assets/da555.png')) ?>" alt="">
+                <img src="<?= escapar(url_recurso('presentacion/assets/avatars/reader-profile.png')) ?>" alt="">
                 <div>
                     <p class="texto-antetitulo">BOOKWORM</p>
                     <h1>Mi perfil</h1>

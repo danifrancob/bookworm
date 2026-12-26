@@ -25,8 +25,8 @@ class ValidadorDatos
 
     public static function validarContrasena(string $contrasena): string
     {
-        if (strlen($contrasena) < 8 || strlen($contrasena) > 200) {
-            throw new InvalidArgumentException('La contraseña debe tener entre 8 y 200 caracteres.');
+        if (strlen($contrasena) < 8 || strlen($contrasena) > 72) {
+            throw new InvalidArgumentException('La contraseña debe tener entre 8 y 72 caracteres.');
         }
 
         return $contrasena;

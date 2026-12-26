@@ -2,14 +2,14 @@
 function pintar_documentos(array $documentos): void
 {
     $portadas = [
-        '91666.png',
-        '55b5f.png',
-        '57c16.png',
-        'caa4d.png',
-        '8f0c5.png',
-        'b3666.png',
-        'f7815.png',
-        'd5e3a.png',
+        'books/covers/la-casa-de-los-espiritus.png',
+        'books/covers/blue-sisters.png',
+        'books/covers/normal-people.png',
+        'books/covers/todo-lo-que-se-del-amor.png',
+        'books/covers/vamos-a-morir-todos.png',
+        'books/covers/pride-and-prejudice.png',
+        'illustrations/library-window.png',
+        'illustrations/library-shelf.png',
     ];
 
     if ($documentos === []) {

@@ -11,11 +11,11 @@ $aviso = aviso_actual();
     <script src="<?= escapar(url_recurso('presentacion/js/aplicacion.js')) ?>" defer></script>
 </head>
 <body class="pagina-autenticacion pagina-registro">
-    <img class="fondo-autenticacion" src="<?= escapar(url_recurso('presentacion/assets/fondos/escritorio-lectura-registro.png')) ?>" alt="">
+    <img class="fondo-autenticacion" src="<?= escapar(url_recurso('presentacion/assets/backgrounds/signup-reading-desk.png')) ?>" alt="">
 
     <main class="panel-autenticacion">
         <a class="logotipo-autenticacion" href="<?= escapar(url('inicio')) ?>">
-            <img src="<?= escapar(url_recurso('presentacion/assets/logotipos/logotipo-bookworm-pluma-sepia.png')) ?>" alt="">
+            <img src="<?= escapar(url_recurso('presentacion/assets/logos/bookworm-quill-mark-sepia.png')) ?>" alt="">
             <span>Bookworm</span>
         </a>
 

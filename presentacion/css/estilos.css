@@ -294,7 +294,7 @@ input:focus-visible {
 .pagina-catalogo {
     min-height: 100vh;
     background: linear-gradient(rgba(46, 26, 17, 0.65), rgba(46, 26, 17, 0.82)),
-        url('../assets/e0517.png') center / cover fixed;
+        url('../assets/backgrounds/catalog-library.png') center / cover fixed;
 }
 
 .pagina-catalogo .navegacion-sitio {
@@ -745,7 +745,7 @@ button { cursor: pointer; }
 
 .pagina-catalogo { min-height: 100dvh; position: relative; overflow: hidden; background: #402314; }
 .fondo-catalogo { position: absolute; inset: 0; width: 100%; height: 100dvh; object-fit: cover; }
-.panel-catalogo { position: absolute; z-index: 3; top: 155px; left: max(30px,calc(50% - 590px)); width: 245px; min-height: 550px; padding: 25px 18px; border-radius: 20px; background: #f7e5cdeb url("../assets/texturas/textura-papel.png"); box-shadow: 0 4px 9px #0004; }
+.panel-catalogo { position: absolute; z-index: 3; top: 155px; left: max(30px,calc(50% - 590px)); width: 245px; min-height: 550px; padding: 25px 18px; border-radius: 20px; background: #f7e5cdeb url("../assets/textures/paper-grain.png"); box-shadow: 0 4px 9px #0004; }
 .panel-catalogo h1 { font-size: 36px; margin: 0; }
 .panel-catalogo p { margin: 2px 0 10px; font-size: 19px; }
 .panel-catalogo small { display: block; margin: 8px 0; }
@@ -998,7 +998,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .panel-catalogo {
   border: 1px solid #cba77e;
   background-color: #fff8ed;
-  background-image: linear-gradient(#fff8edeb, #fff8edeb), url("../assets/texturas/textura-papel.png");
+  background-image: linear-gradient(#fff8edeb, #fff8edeb), url("../assets/textures/paper-grain.png");
   color: var(--tinta);
   box-shadow: 0 12px 35px #160b0670;
 }
@@ -1095,7 +1095,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .pagina-prestamos, .pagina-perfil {
   overflow-x: hidden;
   overflow-y: auto;
-  background: linear-gradient(#f8eddf80, #f8eddf80), url("../assets/fondos/sala-lectura-biblioteca.jpg") center / cover fixed;
+  background: linear-gradient(#f8eddf80, #f8eddf80), url("../assets/backgrounds/library-reading-room.jpg") center / cover fixed;
 }
 .fondo-prestamos, .fondo-perfil { display: none; }
 .contenido-prestamos {
@@ -1377,8 +1377,8 @@ p, h1, h2, h3, label, button, a, dd, dt, strong, span { overflow-wrap: anywhere;
 .acciones-edicion { flex-wrap: wrap; }
 
 :root {
-  --textura-papel: url("../assets/texturas/textura-papel.png");
-  --ornamento-papel: url("../assets/decoraciones/esquina-botanica.png");
+  --textura-papel: url("../assets/textures/paper-grain.png");
+  --ornamento-papel: url("../assets/decorations/botanical-corner.png");
 }
 
 body, .pagina-inicio {
@@ -2028,7 +2028,7 @@ body, .pagina-inicio {
 
 .pagina-prestamos {
   background-color: #2c1a11;
-  background-image: url("../assets/fondos/sala-lectura-biblioteca.jpg");
+  background-image: url("../assets/backgrounds/library-reading-room.jpg");
   background-position: center;
   background-size: cover;
 }
@@ -2255,14 +2255,14 @@ body, .pagina-inicio {
 .seccion-destacados .tarjeta-libro img { height: 290px; object-fit: contain; }
 .seccion-destacados .tarjeta-libro h2 { font: 700 18px/1.3 "DM Sans:Bold", sans-serif; }
 .seccion-destacados .tarjeta-libro p { font: 400 15px/1.5 "DM Sans:Regular", sans-serif; }
-.pagina-catalogo { min-height: 100dvh; background: #402314 url("../assets/fondos/biblioteca-catalogo.png") center / cover fixed; }
+.pagina-catalogo { min-height: 100dvh; background: #402314 url("../assets/backgrounds/catalog-library.png") center / cover fixed; }
 .pagina-catalogo > .navegacion-sitio, .pagina-catalogo > .navegacion-marca { position: relative; }
 .contenido-catalogo { position: relative; z-index: 2; width: min(1120px, 92vw); margin: 30px auto; padding: 32px; border-radius: 20px; background: #f7e5cdeb; }
 .contenido-catalogo .rejilla-libros { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .contenido-catalogo .tarjeta-libro { background: #fff8ef; }
 .fondo-autenticacion { z-index: 0; }
 .panel-autenticacion { z-index: 1; }
-.pagina-prestamos { background: #f7ebdb url("../assets/fondos/sala-lectura-biblioteca.jpg") center / cover fixed; }
+.pagina-prestamos { background: #f7ebdb url("../assets/backgrounds/library-reading-room.jpg") center / cover fixed; }
 .pagina-perfil { background: #f7ebdb; }
 .fondo-perfil { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .contenido-perfil, .contenido-prestamos { font-family: "DM Sans:Regular", sans-serif; }

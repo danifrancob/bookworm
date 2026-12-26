@@ -1,5 +1,0 @@
-publishable_key=sb_publishable_yo-E4R_Qv18rNr28hJWmCQ_9DI0R8Yn
-secret_key=sb_secret_n9XZ0h1wKn8Et7Kn_J8xzQ_RDHoQbHM
-
-supabase_api_url=https://yzsmilcmkyfmlrekynuc.supabase.co/rest/v1/
-conn_str=postgresql://postgres:yqhu5Tw$HVSbp@2@db.yzsmilcmkyfmlrekynuc.supabase.co:5432/postgres

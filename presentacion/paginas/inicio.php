@@ -27,7 +27,7 @@ try {
 <body class="pagina-inicio">
     <header class="navegacion-marca">
         <a class="marca" href="<?= escapar(url('inicio')) ?>">
-            <img src="<?= escapar(url_recurso('presentacion/assets/logotipos/logotipo-bookworm-pluma-marron.png')) ?>" alt="">
+            <img src="<?= escapar(url_recurso('presentacion/assets/logos/bookworm-quill-mark-brown.png')) ?>" alt="">
             <span>Bookworm</span>
         </a>
         <nav aria-label="Navegación principal">
@@ -55,9 +55,9 @@ try {
         <?php endif; ?>
 
         <section class="portada">
-            <img class="fondo-portada" src="<?= escapar(url_recurso('presentacion/assets/fondos/degradado-calido-inicio.png')) ?>" alt="">
-            <img class="libros-portada" src="<?= escapar(url_recurso('presentacion/assets/ilustraciones/estanteria-portada.png')) ?>" alt="">
-            <img class="ventana-portada" src="<?= escapar(url_recurso('presentacion/assets/ilustraciones/ventana-biblioteca.png')) ?>" alt="">
+            <img class="fondo-portada" src="<?= escapar(url_recurso('presentacion/assets/backgrounds/home-warm-gradient.png')) ?>" alt="">
+            <img class="libros-portada" src="<?= escapar(url_recurso('presentacion/assets/illustrations/hero-bookshelf.png')) ?>" alt="">
+            <img class="ventana-portada" src="<?= escapar(url_recurso('presentacion/assets/illustrations/library-window.png')) ?>" alt="">
             <div class="texto-portada">
                 <h1>Una biblioteca<br>para compartir<br>historias</h1>
                 <p>
@@ -87,7 +87,7 @@ try {
         </section>
 
         <section class="seccion-biblioteca">
-            <img src="<?= escapar(url_recurso('presentacion/assets/ilustraciones/estanteria-biblioteca.png')) ?>" alt="Estantería de una biblioteca">
+            <img src="<?= escapar(url_recurso('presentacion/assets/illustrations/library-shelf.png')) ?>" alt="Estantería de una biblioteca">
             <div>
                 <h2>Crea tu biblioteca personal</h2>
                 <p>Encuentra una lectura y consulta tus préstamos desde tu cuenta.</p>

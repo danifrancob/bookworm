@@ -4,7 +4,12 @@ class ControladorUsuario
     public static function obtenerPerfilActual(): ?array
     {
         self::exigirSesion();
-        return (new DAOUsuario(ConexionBD::conexionBaseDatos()))->obtenerPorId((string) $_SESSION['usuario']['id']);
+        $usuarios = ClienteSupabaseREST::get('usuarios', [
+            'select' => 'id,nombre,correo',
+            'id' => 'eq.' . (string) $_SESSION['usuario']['id'],
+            'limit' => 1,
+        ]);
+        return $usuarios[0] ?? null;
     }
 
     public static function procesarFormulario(string $ruta): void
@@ -16,16 +21,25 @@ class ControladorUsuario
                 throw new RuntimeException('La operación solicitada no está disponible.');
             }
             $nombre = ValidadorDatos::validarNombre((string) ($_POST['nombre'] ?? ''));
-            (new DAOUsuario(ConexionBD::conexionBaseDatos()))->actualizarNombre((string) $_SESSION['usuario']['id'], $nombre);
+            $usuarios = ClienteSupabaseREST::patch(
+                'usuarios',
+                ['id' => 'eq.' . (string) $_SESSION['usuario']['id']],
+                ['nombre' => $nombre]
+            );
+            if ($usuarios === []) {
+                throw new RuntimeException('No se encontró el perfil que quieres actualizar.');
+            }
             $_SESSION['usuario']['nombre'] = $nombre;
             $_SESSION['aviso'] = ['tipo' => 'correcto', 'texto' => 'El perfil se ha actualizado.'];
         } catch (Throwable $error) {
-            if ($error instanceof PDOException) {
+            if ($error instanceof RuntimeException && $error->getCode() >= 400) {
                 error_log($error->getMessage());
             }
             $_SESSION['aviso'] = [
                 'tipo' => 'error',
-                'texto' => $error instanceof PDOException ? 'No se pudo actualizar el perfil.' : $error->getMessage(),
+                'texto' => $error instanceof RuntimeException && $error->getCode() >= 400
+                    ? 'No se pudo actualizar el perfil.'
+                    : $error->getMessage(),
             ];
         }
         header('Location: ' . url('usuarios'));

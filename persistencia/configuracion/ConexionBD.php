@@ -1,8 +1,6 @@
 <?php
 class ConexionBD
 {
-    private const CADENA_CONEXION = 'DATABASE_URL=postgresql://postgres.lgjkmjhtpcgkwuehwdbm:Bookworm@2026UAB@aws-1-eu-west-1.pooler.supabase.com:5432/postgres';
-    private const CLAVE = "Bookworm@2026UAB";
     private static ?PDO $conexionBaseDatos = null;
 
     public static function conexionBaseDatos(): PDO
@@ -11,7 +9,12 @@ class ConexionBD
             return self::$conexionBaseDatos;
         }
 
-        $cadena = trim(self::CADENA_CONEXION);
+        $archivo = __DIR__ . '/ClavesLocales.php';
+        if (!is_file($archivo)) {
+            throw new RuntimeException('Falta el archivo local de claves de Supabase.');
+        }
+        $configuracion = require $archivo;
+        $cadena = trim((string) ($configuracion['cadena_conexion'] ?? ''));
         if (str_starts_with($cadena, 'DATABASE_URL=')) {
             $cadena = trim(substr($cadena, strlen('DATABASE_URL=')), "\"'");
         }

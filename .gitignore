@@ -1,12 +1,8 @@
 /configuracion/local.php
+/persistencia/configuracion/ClavesLocales.php
 .env
 .env.*
 secrets.txt
 .DS_Store
 vendor/
-_bookworm-jian/
-_materiales/
-_old_project/
-_supabase/
-Bookworm-jian.zip
-bookworm-jian.zip
+_*/
