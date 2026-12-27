@@ -2278,3 +2278,204 @@ body, .pagina-inicio {
   .contenido-catalogo { width: 95vw; padding: 20px; }
   .panel-autenticacion { position: relative; top: auto; right: auto; width: min(92vw, 560px); height: auto; min-height: 90vh; margin: 5vh auto; padding: 28px 8%; border-radius: 28px; }
 }
+
+/* Ajustes finales para conservar legibilidad y evitar desbordes. */
+html { font-size: 16px; }
+body { line-height: 1.5; }
+img { max-width: 100%; }
+button, input, a { touch-action: manipulation; }
+.navegacion-marca, .navegacion-marca nav, .navegacion-marca nav > *,
+.contenido-catalogo, .contenido-prestamos, .contenido-perfil,
+.tarjeta-perfil, .tarjeta-prestamo, .informacion-prestamo { min-width: 0; }
+.navegacion-marca nav { flex-wrap: wrap; }
+.contenido-catalogo { padding-inline: clamp(16px, 3vw, 32px); }
+.contenido-catalogo .rejilla-libros { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.tarjeta-libro h2, .tarjeta-libro p, .estado-prestamo, .tarjeta-perfil dd { overflow-wrap: anywhere; }
+.tarjeta-libro form .boton { width: 100%; }
+.tarjeta-prestamo { min-width: 0; }
+.contenido-prestamos, .contenido-perfil { margin-bottom: 32px; }
+.estado-prestamo { white-space: normal; }
+.modal-libro { max-height: min(88svh, 760px); overflow-y: auto; }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .navegacion-marca {
+        left: 12px;
+        width: calc(100% - 24px);
+        padding-inline: 16px;
+    }
+    .navegacion-marca nav { justify-content: flex-end; gap: 4px; }
+    .navegacion-marca nav a, .navegacion-marca nav button { padding-inline: 9px; }
+}
+
+@media (max-width: 760px) {
+    .navegacion-marca {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-height: 68px;
+        height: auto;
+        border-radius: 0;
+        flex-wrap: wrap;
+        padding: 9px clamp(14px, 4vw, 24px);
+    }
+    .navegacion-marca nav { justify-content: flex-start; gap: 4px 8px; }
+    .navegacion-marca nav a, .navegacion-marca nav button { min-height: 42px; height: auto; padding: 8px 10px; }
+    .pagina-catalogo { background-attachment: scroll; }
+    .contenido-catalogo { width: calc(100% - 24px); margin: 18px auto 28px; padding: 18px; }
+    .contenido-prestamos, .contenido-perfil { width: calc(100% - 24px); margin: 18px auto 24px; }
+    .pagina-prestamos .contenido-prestamos { padding-top: 20px; }
+    .pagina-perfil .libro-perfil { padding-top: 24px; }
+}
+
+@media (max-width: 520px) {
+    .navegacion-marca .marca { font-size: 23px; }
+    .navegacion-marca .marca img { width: 42px; height: 42px; }
+    .portada { min-height: 590px; }
+    .texto-portada { padding: 76px 0 42px; }
+    .texto-portada h1 { font-size: clamp(38px, 11vw, 48px); }
+    .texto-portada p { font-size: 16px; }
+    .seccion-destacados { padding: 42px 16px; }
+    .seccion-destacados .rejilla-libros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .seccion-destacados .tarjeta-libro img { height: clamp(150px, 48vw, 210px); }
+    .encabezado-seccion { gap: 10px; }
+    .encabezado-seccion h2, .seccion-imagen h2 { font-size: clamp(30px, 9vw, 40px); }
+    .contenido-catalogo .rejilla-libros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .contenido-catalogo .tarjeta-libro { padding: 10px; }
+    .contenido-catalogo .tarjeta-libro img { height: clamp(145px, 48vw, 205px); }
+    .tarjeta-libro h2 { min-height: 0; font-size: 16px; }
+    .tarjeta-libro .boton { padding-inline: 10px; font-size: 14px; }
+    .panel-autenticacion { width: 100%; padding: 24px 18px; }
+    .panel-autenticacion h1 { font-size: 32px; }
+    .contenido-prestamos > h1 { font-size: clamp(30px, 9vw, 40px); }
+    .tarjeta-prestamo { padding: 12px; }
+    .contenido-perfil, .contenido-prestamos { padding: 14px; }
+    .encabezado-perfil { gap: 12px; }
+    .encabezado-perfil img { width: 68px; height: 68px; }
+    .encabezado-perfil h1 { margin: 0; font-size: clamp(25px, 8vw, 34px); overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+    .seccion-destacados .rejilla-libros,
+    .contenido-catalogo .rejilla-libros { grid-template-columns: minmax(0, 1fr); }
+    .seccion-destacados .tarjeta-libro img,
+    .contenido-catalogo .tarjeta-libro img { height: 230px; }
+    .campo-contrasena input { padding-right: 78px; }
+}
+
+
+/* Ajuste final de autenticación: login y registro centrados y sin desbordamientos. */
+html:has(body.pagina-autenticacion),
+body.pagina-autenticacion {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+}
+
+body.pagina-autenticacion {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    margin: 0;
+    padding: clamp(16px, 4vh, 40px) 16px;
+    display: grid;
+    place-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+}
+
+body.pagina-autenticacion .fondo-autenticacion {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+body.pagina-autenticacion .panel-autenticacion {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    width: min(100%, 470px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: auto;
+    padding: clamp(24px, 4vw, 42px);
+    border-radius: 26px;
+    overflow: visible;
+}
+
+body.pagina-autenticacion .logotipo-autenticacion {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+body.pagina-autenticacion .logotipo-autenticacion img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+body.pagina-autenticacion .panel-autenticacion h1 {
+    margin: 12px 0 4px;
+    font-size: clamp(30px, 5vw, 38px);
+}
+
+body.pagina-autenticacion .panel-autenticacion form {
+    width: 100%;
+    min-width: 0;
+}
+
+body.pagina-autenticacion .panel-autenticacion input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.pagina-autenticacion .campo-contrasena {
+    width: 100%;
+    min-width: 0;
+}
+
+body.pagina-autenticacion .campo-contrasena input {
+    padding-right: 88px;
+}
+
+body.pagina-autenticacion .panel-autenticacion button,
+body.pagina-autenticacion .panel-autenticacion a {
+    max-width: 100%;
+}
+
+body.pagina-autenticacion .panel-autenticacion .boton-completo {
+    width: 100%;
+}
+
+@media (max-width: 520px) {
+    body.pagina-autenticacion {
+        padding: 18px 12px;
+        place-items: center;
+    }
+
+    body.pagina-autenticacion .panel-autenticacion {
+        width: 100%;
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    body.pagina-autenticacion .panel-autenticacion > p {
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-height: 620px) {
+    body.pagina-autenticacion {
+        place-items: start center;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+}

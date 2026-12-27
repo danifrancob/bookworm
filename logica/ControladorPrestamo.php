@@ -19,6 +19,36 @@ class ControladorPrestamo
         return $prestamos;
     }
 
+
+    /**
+     * Ejecuta la devolución como una única transacción en PostgreSQL.
+     * El préstamo y su ejemplar cambian juntos o no cambia ninguno.
+     */
+    public static function devolver(int $idPrestamo, string $idUsuario): array
+    {
+        if ($idPrestamo < 1 || trim($idUsuario) === '') {
+            throw new InvalidArgumentException('El préstamo seleccionado no es válido.');
+        }
+
+        $resultado = ClienteSupabaseREST::rpc('bookworm_devolver_prestamo', [
+            'p_id_prestamo' => $idPrestamo,
+            'p_id_usuario' => $idUsuario,
+        ]);
+
+        // PostgREST devuelve el jsonb de la función como objeto/array JSON.
+        if (isset($resultado[0]) && is_array($resultado[0])) {
+            $resultado = $resultado[0];
+        }
+        if (!is_array($resultado)
+            || (int) ($resultado['loanId'] ?? 0) !== $idPrestamo
+            || empty($resultado['copyId'])
+            || empty($resultado['returnedAt'])) {
+            throw new RuntimeException('Supabase no ha confirmado la devolución del préstamo.');
+        }
+
+        return $resultado;
+    }
+
     public static function procesarCreacion(): void
     {
         try {

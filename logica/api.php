@@ -130,26 +130,17 @@ try {
             if (!is_int($idEjemplar) || $idEjemplar < 1) {
                 throw new InvalidArgumentException('El ejemplar seleccionado no es válido.');
             }
-            $ejemplares = ClienteSupabaseREST::get('ejemplares', [
-                'select' => 'id,estado',
-                'id' => 'eq.' . $idEjemplar,
-                'limit' => 1,
+            $solicitud = ClienteSupabaseREST::rpc('bookworm_solicitar_prestamo', [
+                'p_id_ejemplar' => $idEjemplar,
+                'p_id_usuario' => (string) $usuario['id'],
             ]);
-            $prestamosActivos = ClienteSupabaseREST::get('prestamos', [
-                'select' => 'id',
-                'ejemplar_id' => 'eq.' . $idEjemplar,
-                'estado' => 'eq.activo',
-                'limit' => 1,
-            ]);
-            if (($ejemplares[0]['estado'] ?? null) !== 'disponible' || $prestamosActivos !== []) {
-                throw new RuntimeException('Ese ejemplar ya no está disponible.');
+            if (isset($solicitud[0]) && is_array($solicitud[0])) {
+                $solicitud = $solicitud[0];
             }
-            ClienteSupabaseREST::post('prestamos', [
-                'usuario_id' => (string) $usuario['id'],
-                'ejemplar_id' => $idEjemplar,
-                'estado' => 'activo',
-            ]);
-            enviar_json(['message' => 'Préstamo solicitado.'], 201);
+            if (!is_array($solicitud) || empty($solicitud['loanId'])) {
+                throw new RuntimeException('Supabase no ha confirmado el préstamo.');
+            }
+            enviar_json(['message' => 'Préstamo solicitado.', 'loanId' => $solicitud['loanId']], 201);
 
         case 'return-loan':
             $usuario = usuario_actual_api();
@@ -157,27 +148,16 @@ try {
             if (!is_int($idPrestamo) || $idPrestamo < 1) {
                 throw new InvalidArgumentException('El préstamo seleccionado no es válido.');
             }
-            $prestamos = ClienteSupabaseREST::get('prestamos', [
-                'select' => 'id,ejemplar_id',
-                'id' => 'eq.' . $idPrestamo,
-                'usuario_id' => 'eq.' . (string) $usuario['id'],
-                'estado' => 'eq.activo',
-                'limit' => 1,
+            $devolucion = ControladorPrestamo::devolver(
+                $idPrestamo,
+                (string) $usuario['id']
+            );
+            enviar_json([
+                'message' => 'Préstamo devuelto.',
+                'loanId' => $devolucion['loanId'],
+                'copyId' => $devolucion['copyId'],
+                'returnedAt' => $devolucion['returnedAt'],
             ]);
-            if ($prestamos === []) {
-                throw new RuntimeException('No se encontró el préstamo activo.');
-            }
-            ClienteSupabaseREST::patch(
-                'ejemplares',
-                ['id' => 'eq.' . (string) $prestamos[0]['ejemplar_id']],
-                ['estado' => 'disponible']
-            );
-            ClienteSupabaseREST::patch(
-                'prestamos',
-                ['id' => 'eq.' . $idPrestamo, 'usuario_id' => 'eq.' . (string) $usuario['id'], 'estado' => 'eq.activo'],
-                ['estado' => 'devuelto', 'fecha_devolucion' => gmdate('c')]
-            );
-            enviar_json(['message' => 'Préstamo devuelto.']);
 
         case 'renew-loan':
             $usuario = usuario_actual_api();
@@ -185,21 +165,16 @@ try {
             if (!is_int($idPrestamo) || $idPrestamo < 1) {
                 throw new InvalidArgumentException('El préstamo seleccionado no es válido.');
             }
-            $prestamos = ClienteSupabaseREST::get('prestamos', [
-                'select' => 'id,fecha_prestamo',
-                'id' => 'eq.' . $idPrestamo,
-                'usuario_id' => 'eq.' . (string) $usuario['id'],
-                'estado' => 'eq.activo',
-                'limit' => 1,
+            $renovacion = ClienteSupabaseREST::rpc('bookworm_renovar_prestamo', [
+                'p_id_prestamo' => $idPrestamo,
+                'p_id_usuario' => (string) $usuario['id'],
             ]);
-            if ($prestamos === []) {
-                throw new RuntimeException('No se encontró el préstamo activo.');
+            if (isset($renovacion[0]) && is_array($renovacion[0])) {
+                $renovacion = $renovacion[0];
             }
-            $vence = (new DateTimeImmutable((string) $prestamos[0]['fecha_prestamo']))->modify('+30 days');
-            if ($vence > (new DateTimeImmutable('today'))->modify('+3 days')) {
-                throw new RuntimeException('Solo puedes renovar cuando falten 3 días o menos para la devolución.');
+            if (!is_array($renovacion) || empty($renovacion['loanId'])) {
+                throw new RuntimeException('Supabase no ha confirmado la renovación.');
             }
-            ClienteSupabaseREST::patch('prestamos', ['id' => 'eq.' . $idPrestamo, 'usuario_id' => 'eq.' . (string) $usuario['id'], 'estado' => 'eq.activo'], ['fecha_prestamo' => gmdate('c')]);
             enviar_json(['message' => 'Préstamo renovado por 30 días.']);
 
         case 'update-profile':

@@ -9,12 +9,14 @@ class ConexionBD
             return self::$conexionBaseDatos;
         }
 
-        $archivo = __DIR__ . '/ClavesLocales.php';
-        if (!is_file($archivo)) {
-            throw new RuntimeException('Falta el archivo local de claves de Supabase.');
+        $cadena = trim((string) getenv('SUPABASE_DB_URL'));
+        if ($cadena === '') {
+            $archivo = __DIR__ . '/ClavesLocales.php';
+            if (is_file($archivo)) {
+                $configuracion = require $archivo;
+                $cadena = trim((string) ($configuracion['cadena_conexion'] ?? ''));
+            }
         }
-        $configuracion = require $archivo;
-        $cadena = trim((string) ($configuracion['cadena_conexion'] ?? ''));
         if (str_starts_with($cadena, 'DATABASE_URL=')) {
             $cadena = trim(substr($cadena, strlen('DATABASE_URL=')), "\"'");
         }

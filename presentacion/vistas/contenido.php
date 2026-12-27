@@ -99,7 +99,7 @@ $navegacion = static function (string $paginaActiva = '') use (
                     data-go="profile"
                     aria-label="Perfil"
                 >
-                    <img src="<?= $escapar($recurso('icons/account/user-outline-brown.svg')) ?>" alt="">
+                    <img src="<?= $escapar($recurso('icons/profile/user-circle.svg')) ?>" alt="">
                     <span>Perfil</span>
                 </a>
             <?php else: ?>
@@ -119,9 +119,17 @@ $navegacion = static function (string $paginaActiva = '') use (
 };
 
 /* Solo hace falta pedir los documentos cuando la página los va a mostrar. */
-$documentos = in_array($page, ['home', 'catalog'], true)
-    ? ControladorDocumento::listar()
-    : [];
+$documentos = [];
+$errorCatalogo = false;
+if (in_array($page, ['home', 'catalog'], true)) {
+    try {
+        $documentos = ControladorDocumento::listar();
+    } catch (Throwable $error) {
+        // La vista sigue siendo utilizable aunque el servicio de datos no responda.
+        error_log('Bookworm: no se pudo cargar el catálogo: ' . $error->getMessage());
+        $errorCatalogo = true;
+    }
+}
 
 $portadasPorTitulo = [
     'La casa de los espíritus' => 'books/covers/la-casa-de-los-espiritus.png',
@@ -176,25 +184,22 @@ foreach ($documentos as $indice => $documento) {
         <?= $navegacion('home') ?>
 
         <section class="hero">
-            <img class="hero-bg" src="<?= $escapar($recurso('backgrounds/home-warm-gradient.png')) ?>" alt="">
-            <img class="hero-books" src="<?= $escapar($recurso('illustrations/hero-bookshelf.png')) ?>" alt="">
-            <img class="hero-window" src="<?= $escapar($recurso('illustrations/library-window.png')) ?>" alt="">
-
+            <img class="hero-bg" src="<?= $escapar($recurso('backgrounds/home-reading-room.png')) ?>" alt="">
+            <img class="botanical botanical-hero-top" src="<?= $escapar($recurso('illustrations/botanical-vine-transparent.png')) ?>" alt="" aria-hidden="true">
+            <img class="botanical botanical-hero-edge" src="<?= $escapar($recurso('illustrations/botanical-vine-transparent.png')) ?>" alt="" aria-hidden="true">
             <div class="hero-copy">
-                <h1>Una biblioteca<br>para compartir<br>historias</h1>
-                <p>Bookworm es una biblioteca digital comunitaria donde puedes descubrir historias, consultar ejemplares disponibles y solicitar préstamos.</p>
-                <a
-                    class="hero-library-link"
-                    href="<?= $escapar($urlsPagina['catalog']) ?>"
-                    data-go="catalog"
-                    aria-label="Explorar biblioteca"
-                >
-                    <img src="<?= $escapar($recurso('previews/explore-library-button.png')) ?>" alt="">
+                <span class="hero-eyebrow">BOOKWORM · BIBLIOTECA COMUNITARIA</span>
+                <h1>Una biblioteca<br>para compartir<br><em>historias</em></h1>
+                <p>Bookworm es una biblioteca digital comunitaria donde puedes añadir tus libros, pedir préstamos y descubrir historias de otros lectores.</p>
+                <a class="hero-library-link" href="<?= $escapar($urlsPagina['catalog']) ?>" data-go="catalog" aria-label="Explorar catálogo">
+                    <img src="<?= $escapar($recurso('previews/explore-library-button.png')) ?>" alt="Explorar catálogo">
                 </a>
             </div>
+
+            <a class="hero-scroll" href="#libros-destacados" aria-label="Descubrir libros destacados"><span></span></a>
         </section>
 
-        <section class="featured-section">
+        <section class="featured-section" id="libros-destacados">
             <div class="section-heading">
                 <div>
                     <h2>Libros destacados</h2>
@@ -225,9 +230,18 @@ foreach ($documentos as $indice => $documento) {
             </div>
         </section>
 
-        <section class="library-section">
-            <img src="<?= $escapar($recurso('illustrations/library-shelf.png')) ?>" alt="">
-            <div>
+        <section class="library-section" id="biblioteca-personal">
+            <img class="botanical botanical-library" src="<?= $escapar($recurso('illustrations/botanical-vine-transparent.png')) ?>" alt="" aria-hidden="true">
+            <div class="library-art">
+                <img class="library-shelf-art" src="<?= $escapar($recurso('illustrations/library-shelf.png')) ?>" alt="Estantería de libros de una biblioteca">
+                <button class="library-floating-book" type="button" data-action="open-feature-book" aria-label="Abrir libro destacado">
+                    <img src="<?= $escapar($recurso('books/covers/pride-and-prejudice.png')) ?>" alt="">
+                    <span class="book-sparkle sparkle-one">✦</span>
+                    <span class="book-sparkle sparkle-two">✧</span>
+                </button>
+            </div>
+            <div class="library-copy">
+                <span class="section-kicker">TU RINCÓN DE LECTURA</span>
                 <h2>Crea tu biblioteca personal</h2>
                 <p>Lleva un registro de los libros que estás leyendo, los que has terminado y los que quieres leer.</p>
                 <p>Ahora organiza tus lecturas y haz de Bookworm tu espacio de lectura.</p>
@@ -236,16 +250,40 @@ foreach ($documentos as $indice => $documento) {
                 </a>
             </div>
         </section>
+        <div class="feature-book-popup" id="feature-book-popup" aria-hidden="true">
+            <button class="feature-popup-backdrop" type="button" data-action="close-feature-book" aria-label="Cerrar libro"></button>
+            <article class="feature-popup-card" role="dialog" aria-modal="true" aria-labelledby="feature-book-title">
+                <button class="feature-popup-close" type="button" data-action="close-feature-book" aria-label="Cerrar">×</button>
+                <div class="feature-popup-shelf">
+                    <img src="<?= $escapar($recurso('books/covers/pride-and-prejudice.png')) ?>" alt="Portada de Orgullo y prejuicio">
+                </div>
+                <div class="feature-popup-copy">
+                    <span class="section-kicker">UN LIBRO TE ESTÁ ESPERANDO</span>
+                    <h2 id="feature-book-title">Orgullo y prejuicio</h2>
+                    <p class="feature-popup-author">Jane Austen</p>
+                    <p>Una historia sobre el amor, la sociedad y los prejuicios, para volver a leer una y otra vez.</p>
+                    <a class="brown-button" href="<?= $escapar($urlsPagina['catalog']) ?>" data-go="catalog">Descubrir en el catálogo →</a>
+                </div>
+            </article>
+        </div>
 
         <section class="newsletter">
-            <div>
-                <h2>Descubre tu próxima lectura</h2>
-                <p>Explora el catálogo comunitario, encuentra libros disponibles y solicita tus préstamos desde Bookworm.</p>
-                <a class="form-submit" href="<?= $escapar($urlsPagina['catalog']) ?>" data-go="catalog">
-                    Explorar catálogo →
-                </a>
+            <img class="botanical botanical-newsletter" src="<?= $escapar($recurso('illustrations/botanical-vine-transparent.png')) ?>" alt="" aria-hidden="true">
+            <div class="newsletter-copy">
+                <span class="section-kicker">UNA CARTA DE NUESTRA BIBLIOTECA</span>
+                <h2>Suscríbete a nuestro boletín</h2>
+                <p>Recibe recomendaciones de lectura, novedades del catálogo y pequeñas historias de nuestra comunidad.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <label class="sr-only" for="newsletter-email">Tu correo electrónico</label>
+                    <span class="newsletter-input-wrap">
+                        <span aria-hidden="true">✉</span>
+                        <input id="newsletter-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Tu correo electrónico">
+                    </span>
+                    <button class="newsletter-submit" type="submit">Suscribirme <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
             </div>
-            <img src="<?= $escapar($recurso('illustrations/newsletter-reader.png')) ?>" alt="">
+            <img src="<?= $escapar($recurso('illustrations/newsletter-reader.png')) ?>" alt="Libros y una taza de té en un rincón de lectura">
         </section>
     </div>
 
@@ -290,114 +328,79 @@ foreach ($documentos as $indice => $documento) {
         </div>
 
         <p class="shelf-hint">Acerca el cursor y extrae un libro de la estantería.</p>
-
-        <?php if (!$isAuthenticated): ?>
-            <a class="catalog-login" href="<?= $escapar($urlsPagina['login']) ?>" data-go="login">
-                Iniciar sesión
-            </a>
-        <?php endif; ?>
     </div>
 
 <?php elseif ($page === 'login'): ?>
-    <!-- Inicio de sesión: app.js envía el formulario a la API interna. -->
     <div class="auth-page login-page">
         <?= $navegacion('login') ?>
-        <img class="auth-bg" src="<?= $escapar($recurso('backgrounds/login-library.png')) ?>" alt="">
-
-        <div class="auth-panel login-panel">
-            <a class="auth-logo" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">
-                <img src="<?= $escapar($recurso('logos/bookworm-quill-mark-brown.png')) ?>" alt="">
-                <h1>Bookworm</h1>
-            </a>
-
-            <form id="login-form">
-                <label class="form-label">
-                    Correo electrónico
-                    <input
-                        class="form-control"
-                        name="email"
-                        type="email"
-                        required
-                        autocomplete="email"
-                        placeholder="Tu correo electrónico"
-                    >
-                </label>
-
-                <label class="form-label">
-                    Contraseña
-                    <span class="password-wrap">
-                        <input
-                            class="form-control"
-                            name="password"
-                            type="password"
-                            required
-                            autocomplete="current-password"
-                            placeholder="Tu contraseña"
-                        >
-                        <button type="button" data-action="toggle-password">
-                            <img src="<?= $escapar($recurso('icons/security/eye-outline.svg')) ?>" alt="Mostrar contraseña">
-                        </button>
-                    </span>
-                </label>
-
-                <p class="form-error" id="login-error"></p>
-                <button class="form-submit auth-submit">Iniciar sesión</button>
-            </form>
-
-            <p>¿Aún no tienes cuenta? <a href="<?= $escapar($urlsPagina['signup']) ?>" data-go="signup">Regístrate</a></p>
-            <a class="back-link" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">← Volver a inicio</a>
-        </div>
+        <main class="auth-stage" aria-label="Iniciar sesión en Bookworm">
+            <img class="auth-spread-art" src="<?= $escapar($recurso('illustrations/bookworm-open-book-original.png')) ?>" alt="" aria-hidden="true">
+            <div class="auth-left-page">
+                <span class="auth-page-kicker">EMPIEZA UNA NUEVA HISTORIA</span>
+                <h2>Tu próxima aventura comienza aquí</h2>
+                <a class="auth-invite-action" href="<?= $escapar($urlsPagina['signup']) ?>" data-go="signup">Crear mi cuenta <b aria-hidden="true">↗</b></a>
+            </div>
+            <section class="auth-right-page login-panel">
+                <span class="auth-page-kicker">NOS ALEGRA VOLVER A VERTE</span>
+                <h1 class="auth-page-title">Iniciar sesión</h1>
+                <p class="auth-page-intro">Abre tu biblioteca y continúa donde lo dejaste.</p>
+                <form id="login-form">
+                    <label class="form-label">Correo electrónico
+                        <input class="form-control" name="email" type="email" required autocomplete="email" placeholder="Tu correo electrónico">
+                    </label>
+                    <label class="form-label">Contraseña
+                        <span class="password-wrap">
+                            <input class="form-control" name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña">
+                            <button type="button" data-action="toggle-password" aria-label="Mostrar contraseña">
+                                <img src="<?= $escapar($recurso('icons/security/eye-outline.svg')) ?>" alt="">
+                            </button>
+                        </span>
+                    </label>
+                    <p class="form-error" id="login-error" role="alert"></p>
+                    <button class="form-submit auth-submit" type="submit">Iniciar sesión</button>
+                </form>
+                <a class="back-link" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">← Volver a inicio</a>
+            </section>
+        </main>
     </div>
 
 <?php elseif ($page === 'signup'): ?>
-    <!-- Registro: el cliente valida los campos y la API crea la cuenta. -->
     <div class="auth-page signup-page">
         <?= $navegacion() ?>
-        <img class="auth-bg" src="<?= $escapar($recurso('backgrounds/signup-reading-desk.png')) ?>" alt="">
-        <img
-            class="signup-book-background"
-            src="<?= $escapar($recurso('illustrations/signup-open-book.png')) ?>"
-            alt=""
-            aria-hidden="true"
-        >
-
-        <a class="signup-brand" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">
-            <img src="<?= $escapar($recurso('logos/bookworm-quill-mark-sepia.png')) ?>" alt="">
-            <b>Bookworm</b>
-        </a>
-
-        <form class="signup-form" id="signup-form">
-            <label class="form-label">
-                Nombre
-                <input class="form-control" name="name" required maxlength="80" autocomplete="name">
-            </label>
-
-            <label class="form-label">
-                Correo electrónico
-                <input class="form-control" name="email" type="email" required maxlength="254" autocomplete="email">
-            </label>
-
-            <label class="form-label">
-                Contraseña
-                <input class="form-control" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
-            </label>
-
-            <label class="form-label">
-                Confirmar contraseña
-                <input class="form-control" name="confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
-            </label>
-
-            <label class="terms">
-                <input name="accepted" type="checkbox">
-                Acepto la <u>Política de Privacidad</u> y los <u>Términos de Uso</u>.
-            </label>
-
-            <p class="form-error" id="signup-message"></p>
-            <button class="form-submit auth-submit">Registrarse</button>
-            <p>¿Ya tienes una cuenta? <a href="<?= $escapar($urlsPagina['login']) ?>" data-go="login">Inicia sesión</a></p>
-        </form>
-
-        <a class="signup-back" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">← Volver a inicio</a>
+        <main class="auth-stage signup-stage" aria-label="Crear una cuenta en Bookworm">
+            <img class="auth-spread-art" src="<?= $escapar($recurso('illustrations/bookworm-open-book-original.png')) ?>" alt="" aria-hidden="true">
+            <div class="auth-left-page">
+                <span class="auth-page-kicker">BOOKWORM</span>
+                <h2>Las mejores historias empiezan con una página en blanco.</h2>
+                <a class="auth-invite-action" href="<?= $escapar($urlsPagina['home']) ?>" data-go="home">Volver a la biblioteca <b aria-hidden="true">↗</b></a>
+            </div>
+            <form class="auth-right-page signup-form" id="signup-form">
+                <span class="auth-page-kicker">TU HISTORIA EMPIEZA AQUÍ</span>
+                <h1 class="auth-page-title">Crea tu cuenta</h1>
+                <label class="form-label">Nombre
+                    <input class="form-control" name="name" required maxlength="80" autocomplete="name" placeholder="Tu nombre">
+                </label>
+                <label class="form-label">Correo electrónico
+                    <input class="form-control" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Tu correo electrónico">
+                </label>
+                <label class="form-label">Contraseña
+                    <input class="form-control" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Crea una contraseña">
+                </label>
+                <label class="form-label">Confirmar contraseña
+                    <input class="form-control" name="confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Repite tu contraseña">
+                </label>
+                <label class="terms">
+                    <input name="accepted" type="checkbox" required>
+                    <span>Acepto la <u>Política de Privacidad</u> y los <u>Términos de Uso</u>.</span>
+                </label>
+                <p class="form-error" id="signup-message" role="alert"></p>
+                <button class="form-submit auth-submit" type="submit">Registrarse</button>
+                <div class="auth-switch">
+                    <span>¿Ya tienes una cuenta?</span>
+                    <a href="<?= $escapar($urlsPagina['login']) ?>" data-go="login">Inicia sesión <b aria-hidden="true">→</b></a>
+                </div>
+            </form>
+        </main>
     </div>
 
 <?php elseif ($page === 'loans'): ?>
@@ -563,7 +566,7 @@ foreach ($documentos as $indice => $documento) {
             <div class="profile-right <?= $estaEditandoPerfil ? 'edit' : '' ?>">
                 <div class="profile-title">
                     <h1>
-                        <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/account/user-outline-brown.svg')) ?>" alt="">
+                        <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/user-circle.svg')) ?>" alt="">
                         Mi perfil
                     </h1>
 
@@ -578,7 +581,7 @@ foreach ($documentos as $indice => $documento) {
                 <?php if (!$estaEditandoPerfil): ?>
                     <section>
                         <h2>
-                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/account/user-outline-brown.svg')) ?>" alt="">
+                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/personal-info.svg')) ?>" alt="">
                             Información personal
                         </h2>
                         <dl>
@@ -599,7 +602,7 @@ foreach ($documentos as $indice => $documento) {
 
                     <section>
                         <h2>
-                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/books/open-book-brown.svg')) ?>" alt="">
+                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/book-open.svg')) ?>" alt="">
                             Preferencias de lectura
                         </h2>
                         <p>Géneros de interés</p>
@@ -616,11 +619,11 @@ foreach ($documentos as $indice => $documento) {
 
                     <section>
                         <h2>
-                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/actions/settings.svg')) ?>" alt="">
+                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/settings-gear.svg')) ?>" alt="">
                             Ajustes de cuenta
                         </h2>
                         <button class="settings-row" data-action="logout">
-                            <img src="<?= $escapar($recurso('icons/account/sign-out-brown.svg')) ?>" alt="">
+                            <img src="<?= $escapar($recurso('icons/profile/sign-out.svg')) ?>" alt="">
                             <span>Cerrar sesión</span>
                             <span class="settings-arrow" aria-hidden="true">›</span>
                         </button>
@@ -628,7 +631,7 @@ foreach ($documentos as $indice => $documento) {
                 <?php else: ?>
                     <section>
                         <h2>
-                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/account/user-outline-brown.svg')) ?>" alt="">
+                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/personal-info.svg')) ?>" alt="">
                             Información personal
                         </h2>
                         <label class="form-label">
@@ -643,7 +646,7 @@ foreach ($documentos as $indice => $documento) {
 
                     <section>
                         <h2>
-                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/books/open-book-brown.svg')) ?>" alt="">
+                            <img class="profile-heading-icon" src="<?= $escapar($recurso('icons/profile/book-open.svg')) ?>" alt="">
                             Preferencias de lectura
                         </h2>
                         <p>Géneros de interés</p>

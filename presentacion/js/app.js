@@ -23,7 +23,11 @@ const navIcon = {
   heart:asset("icons/actions/favorite-heart-light.svg"),
   search:asset("icons/actions/search-light.svg"),
   bell:asset("icons/alerts/bell-light.svg"),
-  user:asset("icons/account/user-outline-brown.svg")
+  user:asset("icons/profile/user-circle.svg"),
+  personalInfo:asset("icons/profile/personal-info.svg"),
+  reading:asset("icons/profile/book-open.svg"),
+  settings:asset("icons/profile/settings-gear.svg"),
+  signOut:asset("icons/profile/sign-out.svg")
 };
 const bookSpines = [
   "books/spines/gold-embossed-leather.png",
@@ -35,7 +39,7 @@ const bookSpines = [
 const state = {
   page:"home", selectedBook:null, loggedIn:false, loginTarget:"home", notice:"",
   profile:{name:"Usuario",email:"",genres:[]},
-  loans:[],
+  loans:[], pendingReturn:null,
   searchOpen:false, search:"", menuOpen:false,
   catalogGenre:"Todos los géneros", catalogCategory:"Todos"
 };
@@ -114,14 +118,20 @@ function siteFooter() {
 function home() {
  return `<div class="home-page">${nav("home")}
   <section class="hero">
-   <img class="hero-bg" src="${asset("backgrounds/home-warm-gradient.png")}" alt=""><img class="hero-books" src="${asset("illustrations/hero-bookshelf.png")}" alt=""><img class="hero-window" src="${asset("illustrations/library-window.png")}" alt="">
-   <div class="hero-copy"><h1>Una biblioteca<br>para compartir<br>historias</h1><p>Bookworm es una biblioteca digital comunitaria donde puedes descubrir historias, consultar ejemplares disponibles y solicitar préstamos.</p><a class="hero-library-link" href="${pageUrls.catalog}" data-go="catalog" aria-label="Explorar biblioteca"><img src="${asset("previews/explore-library-button.png")}" alt=""></a></div>
+   <img class="hero-bg" src="${asset("backgrounds/home-reading-room.png")}" alt="">
+   <img class="botanical botanical-hero-top" src="${asset("illustrations/botanical-vine-transparent.png")}" alt="" aria-hidden="true">
+   <img class="botanical botanical-hero-edge" src="${asset("illustrations/botanical-vine-transparent.png")}" alt="" aria-hidden="true">
+   <div class="hero-copy"><span class="hero-eyebrow">BOOKWORM · BIBLIOTECA COMUNITARIA</span><h1>Una biblioteca<br>para compartir<br><em>historias</em></h1><p>Bookworm es una biblioteca digital comunitaria donde puedes añadir tus libros, pedir préstamos y descubrir historias de otros lectores.</p><a class="hero-library-link" href="${pageUrls.catalog}" data-go="catalog" aria-label="Explorar catálogo"><img src="${asset("previews/explore-library-button.png")}" alt="Explorar catálogo"></a></div>
+
+   <a class="hero-scroll" href="#libros-destacados" aria-label="Descubrir libros destacados"><span></span></a>
   </section>
-  <section class="featured-section"><div class="section-heading"><div><h2>Libros destacados</h2><p>Descubre libros de nuestra comunidad, filtra por categorías y encuentra tu próxima lectura.</p></div><a href="${pageUrls.catalog}" data-go="catalog">Ver catálogo completo →</a></div>
-   <div class="featured-grid">${featured.map(b=>`<button class="featured-card" data-book="${esc(b.title)}" aria-label="Ver detalles de ${esc(b.title)}"><img src="${esc(b.cover)}" alt=""><span class="featured-details"><strong>${esc(b.title)}</strong><span class="featured-author">${esc(b.author)}</span><em>${esc(b.genre)}</em><span class="featured-description">${esc(b.description)}</span><span class="featured-action" aria-hidden="true">Ver más →</span></span></button>`).join("")}</div>
+  <section class="featured-section" id="libros-destacados"><div class="section-heading"><div><h2>Libros destacados</h2><p>Descubre libros de nuestra comunidad, filtra por categorías y encuentra tu próxima lectura.</p></div><a href="${pageUrls.catalog}" data-go="catalog">Ver catálogo completo →</a></div>
+   <div class="featured-grid">${featured.length?featured.map(b=>`<button class="featured-card" data-book="${esc(b.title)}" aria-label="Ver detalles de ${esc(b.title)}"><img src="${esc(b.cover)}" alt=""><span class="featured-details"><strong>${esc(b.title)}</strong><span class="featured-author">${esc(b.author)}</span><em>${esc(b.genre)}</em><span class="featured-description">${esc(b.description)}</span><span class="featured-action" aria-hidden="true">Ver más →</span></span></button>`).join(""):`<p class="empty-state">Todavía no hay libros destacados. Vuelve a consultar el catálogo en unos instantes.</p>`}</div>
   </section>
-  <section class="library-section"><img src="${asset("illustrations/library-shelf.png")}" alt=""><div><h2>Tus lecturas, siempre a mano</h2><p>Consulta los préstamos activos, sus fechas de devolución y el historial de libros que ya has devuelto.</p><a class="brown-button" href="${pageUrls.loans}" data-go="loans">Ver mis préstamos →</a></div></section>
-  <section class="newsletter"><div><h2>Descubre tu próxima lectura</h2><p>Explora el catálogo comunitario, encuentra libros disponibles y solicita tus préstamos desde Bookworm.</p><a class="form-submit" href="${pageUrls.catalog}" data-go="catalog">Explorar catálogo →</a></div><img src="${asset("illustrations/newsletter-reader.png")}" alt=""></section>
+  <section class="library-section" id="biblioteca-personal"><img class="botanical botanical-library" src="${asset("illustrations/botanical-vine-transparent.png")}" alt="" aria-hidden="true"><div class="library-art"><img class="library-shelf-art" src="${asset("illustrations/library-shelf.png")}" alt="Estantería de libros de una biblioteca"><button class="library-floating-book" type="button" data-action="open-feature-book" aria-label="Abrir libro destacado"><img src="${asset("books/covers/pride-and-prejudice.png")}" alt=""><span class="book-sparkle sparkle-one">✦</span><span class="book-sparkle sparkle-two">✧</span></button></div><div class="library-copy"><span class="section-kicker">TU RINCÓN DE LECTURA</span><h2>Crea tu biblioteca personal</h2><p>Lleva un registro de los libros que estás leyendo, los que has terminado y los que quieres leer.</p><p>Ahora organiza tus lecturas y haz de Bookworm tu espacio de lectura.</p><a class="brown-button" href="${pageUrls.loans}" data-go="loans">Ver mis préstamos →</a></div></section>
+  <div class="feature-book-popup" id="feature-book-popup" aria-hidden="true"><button class="feature-popup-backdrop" type="button" data-action="close-feature-book" aria-label="Cerrar libro"></button><article class="feature-popup-card" role="dialog" aria-modal="true" aria-labelledby="feature-book-title"><button class="feature-popup-close" type="button" data-action="close-feature-book" aria-label="Cerrar">×</button><div class="feature-popup-shelf"><img src="${asset("books/covers/pride-and-prejudice.png")}" alt="Portada de Orgullo y prejuicio"></div><div class="feature-popup-copy"><span class="section-kicker">UN LIBRO TE ESTÁ ESPERANDO</span><h2 id="feature-book-title">Orgullo y prejuicio</h2><p class="feature-popup-author">Jane Austen</p><p>Una historia sobre el amor, la sociedad y los prejuicios, para volver a leer una y otra vez.</p><a class="brown-button" href="${pageUrls.catalog}" data-go="catalog">Descubrir en el catálogo →</a></div></article></div>
+  <div class="section-wave-divider" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 22 C190 90 300 18 475 42 C650 67 760 104 930 54 C1110 2 1260 25 1440 62 L1440 110 L0 110 Z" fill="#f3e5d1"/></svg></div>
+  <section class="newsletter"><img class="botanical botanical-newsletter" src="${asset("illustrations/botanical-vine-transparent.png")}" alt="" aria-hidden="true"><div class="newsletter-copy"><span class="section-kicker">UNA CARTA DE NUESTRA BIBLIOTECA</span><h2>Suscríbete a nuestro boletín</h2><p>Recibe recomendaciones de lectura, novedades del catálogo y pequeñas historias de nuestra comunidad.</p><form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="newsletter-email">Tu correo electrónico</label><span class="newsletter-input-wrap"><span aria-hidden="true">✉</span><input id="newsletter-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Tu correo electrónico"></span><button class="newsletter-submit" type="submit">Suscribirme <span aria-hidden="true">→</span></button></form><p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p></div><img src="${asset("illustrations/newsletter-reader.png")}" alt="Libros y una taza de té en un rincón de lectura"></section>
   </div>`;
 }
 function catalog() {
@@ -133,20 +143,53 @@ function catalog() {
  <small>GÉNEROS</small><div class="filter-grid">${["Ficción","Romance","Clásicos","Fantasía","Misterio","No ficción"].map(x=>`<button class="${state.catalogGenre===x?"selected":""}" data-genre="${esc(x)}">${x}</button>`).join("")}</div>
  <button class="filters-button" data-action="reset-filters">Filtros</button><p class="selection"><b>Selección actual</b><span>${esc(state.catalogCategory)}</span><span>${esc(state.catalogGenre)} <button data-action="clear-genre">×</button></span></p></aside>
  <div class="shelf-books">${shown.map((b,i)=>`<button style="--i:${i}" class="shelf-book" data-book="${esc(b.title)}"><img src="${esc(b.spine)}" alt="" aria-hidden="true"><span class="book-title-badge">${esc(b.title)}</span></button>`).join("")}</div>
- <p class="shelf-hint">${shown.length?"Acerca el cursor y extrae un libro de la estantería.":"Todavía no hay ejemplares disponibles en el catálogo."}</p>${!state.loggedIn?`<a class="catalog-login" href="${pageUrls.login}" data-go="login">Iniciar sesión</a>`:""}</div>`;
+ <p class="shelf-hint">${shown.length?"Acerca el cursor y extrae un libro de la estantería.":"Todavía no hay ejemplares disponibles en el catálogo."}</p></div>`;
 }
 function login() {
- return `<div class="auth-page login-page">${nav("login")}<img class="auth-bg" src="${asset("backgrounds/login-library.png")}" alt=""><div class="auth-panel login-panel">
- <a class="auth-logo" href="${pageUrls.home}" data-go="home"><img src="${asset("logos/bookworm-quill-mark-brown.png")}" alt=""><h1>Bookworm</h1></a>
- <form id="login-form"><label class="form-label">Correo electrónico<input class="form-control" name="email" type="email" required autocomplete="email" placeholder="Selecciona tu correo"></label>
- <label class="form-label">Contraseña<span class="password-wrap"><input class="form-control" name="password" type="password" required autocomplete="current-password" placeholder="Selecciona tu contraseña"><button type="button" data-action="toggle-password"><img src="${asset("icons/security/eye-outline.svg")}" alt="Mostrar contraseña"></button></span></label>
- <p class="form-error" id="login-error"></p><button class="form-submit auth-submit">Iniciar sesión</button></form>
- <p>¿Aún no tienes cuenta? <a href="${pageUrls.signup}" data-go="signup">Regístrate</a></p><a class="back-link" href="${pageUrls.home}" data-go="home">← Volver a inicio</a></div></div>`;
+ return `<div class="auth-page login-page">${nav("login")}
+ <main class="auth-stage" aria-label="Iniciar sesión en Bookworm">
+  <img class="auth-spread-art" src="${asset("illustrations/bookworm-open-book-original.png")}" alt="" aria-hidden="true">
+  <div class="auth-left-page">
+   <span class="auth-page-kicker">EMPIEZA UNA NUEVA HISTORIA</span>
+   <h2>Tu próxima aventura comienza aquí</h2>
+   <a class="auth-invite-action" href="${pageUrls.signup}" data-go="signup">Crear mi cuenta <b aria-hidden="true">↗</b></a>
+  </div>
+  <section class="auth-right-page login-panel">
+   <span class="auth-page-kicker">NOS ALEGRA VOLVER A VERTE</span>
+   <h1 class="auth-page-title">Iniciar sesión</h1>
+   <p class="auth-page-intro">Abre tu biblioteca y continúa donde lo dejaste.</p>
+   <form id="login-form">
+    <label class="form-label">Correo electrónico<input class="form-control" name="email" type="email" required autocomplete="email" placeholder="Tu correo electrónico"></label>
+    <label class="form-label">Contraseña<span class="password-wrap"><input class="form-control" name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña"><button type="button" data-action="toggle-password" aria-label="Mostrar contraseña"><img src="${asset("icons/security/eye-outline.svg")}" alt=""></button></span></label>
+    <p class="form-error" id="login-error" role="alert"></p>
+    <button class="form-submit auth-submit" type="submit">Iniciar sesión</button>
+   </form>
+   <a class="back-link" href="${pageUrls.home}" data-go="home">← Volver a inicio</a>
+  </section>
+ </main></div>`;
 }
 function signup() {
- return `<div class="auth-page signup-page">${nav()}<img class="auth-bg" src="${asset("backgrounds/signup-reading-desk.png")}" alt=""><img class="signup-book-background" src="${asset("illustrations/signup-open-book.png")}" alt="" aria-hidden="true"><a class="signup-brand" href="${pageUrls.home}" data-go="home"><img src="${asset("logos/bookworm-quill-mark-sepia.png")}" alt=""><b>Bookworm</b></a>
- <form class="signup-form" id="signup-form"><label class="form-label">Nombre<input class="form-control" name="name" required maxlength="80" autocomplete="name"></label><label class="form-label">Correo electrónico<input class="form-control" name="email" type="email" required maxlength="254" autocomplete="email"></label><label class="form-label">Contraseña<input class="form-control" name="password" type="password" required minlength="8" maxlength="200" autocomplete="new-password"></label><label class="form-label">Confirmar contraseña<input class="form-control" name="confirm" type="password" required minlength="8" maxlength="200" autocomplete="new-password"></label>
- <label class="terms"><input name="accepted" type="checkbox">Acepto la <u>Política de Privacidad</u> y los <u>Términos de Uso</u>.</label><p class="form-error" id="signup-message"></p><button class="form-submit auth-submit">Registrarse</button><p>¿Ya tienes una cuenta? <a href="${pageUrls.login}" data-go="login">Inicia sesión</a></p></form><a class="signup-back" href="${pageUrls.home}" data-go="home">← Volver a inicio</a></div>`;
+ return `<div class="auth-page signup-page">${nav()}
+ <main class="auth-stage signup-stage" aria-label="Crear una cuenta en Bookworm">
+  <img class="auth-spread-art" src="${asset("illustrations/bookworm-open-book-original.png")}" alt="" aria-hidden="true">
+  <div class="auth-left-page">
+   <span class="auth-page-kicker">BOOKWORM</span>
+   <h2>Las mejores historias empiezan con una página en blanco.</h2>
+   <a class="auth-invite-action" href="${pageUrls.home}" data-go="home">Volver a la biblioteca <b aria-hidden="true">↗</b></a>
+  </div>
+  <form class="auth-right-page signup-form" id="signup-form">
+   <span class="auth-page-kicker">TU HISTORIA EMPIEZA AQUÍ</span>
+   <h1 class="auth-page-title">Crea tu cuenta</h1>
+   <label class="form-label">Nombre<input class="form-control" name="name" required maxlength="80" autocomplete="name" placeholder="Tu nombre"></label>
+   <label class="form-label">Correo electrónico<input class="form-control" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Tu correo electrónico"></label>
+   <label class="form-label">Contraseña<input class="form-control" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Crea una contraseña"></label>
+   <label class="form-label">Confirmar contraseña<input class="form-control" name="confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Repite tu contraseña"></label>
+   <label class="terms"><input name="accepted" type="checkbox" required><span>Acepto la <u>Política de Privacidad</u> y los <u>Términos de Uso</u>.</span></label>
+   <p class="form-error" id="signup-message" role="alert"></p>
+   <button class="form-submit auth-submit" type="submit">Registrarse</button>
+   <div class="auth-switch"><span>¿Ya tienes una cuenta?</span><a href="${pageUrls.login}" data-go="login">Inicia sesión <b aria-hidden="true">→</b></a></div>
+  </form>
+ </main></div>`;
 }
 function loans() {
  const activeLoans=state.loans.filter(loan=>loan.status==="active");
@@ -161,20 +204,39 @@ function loans() {
 }
 function profile() {
  const p=state.profile;
- return `<div class="profile-page"><img class="profile-bg" src="${asset("backgrounds/profile-open-book.jpg")}" alt="">${nav("profile")}<div class="profile-book">
- <div class="profile-left"><img src="${asset("avatars/reader-profile.png")}" alt=""><h1>${esc(p.name)}</h1><u>@${esc(p.email.split("@")[0])}</u><blockquote>“La mente es el lugar al que siempre puedes recurrir para tener grandes ideas”</blockquote></div>
- <div class="profile-right"><div class="profile-title"><h1><img class="profile-heading-icon" src="${navIcon.user}" alt="">Mi perfil</h1><a href="${pageUrls["edit-profile"]}" data-go="edit-profile"><img src="${asset("icons/actions/edit-light.svg")}" alt="">Editar perfil</a></div>
- <section><h2><img class="profile-heading-icon" src="${navIcon.user}" alt="">Información personal</h2><dl><dt>Nombre:</dt><dd>${esc(p.name)}</dd><dt>Correo electrónico:</dt><dd>${esc(p.email)}</dd><dt>Fecha de registro:</dt><dd>${esc(p.registeredAt ? new Date(p.registeredAt).toLocaleDateString("es-ES") : "—")}</dd></dl></section>
- <section><h2><img class="profile-heading-icon" src="${asset("icons/books/open-book-brown.svg")}" alt="">Preferencias de lectura</h2><p>Géneros de interés</p><div class="genre-tags">${p.genres.map(g=>`<span>${esc(g)}</span>`).join("")}<a class="genre-add" href="${pageUrls["edit-profile"]}" data-go="edit-profile"><img src="${asset("icons/actions/plus.svg")}" alt="">Añadir</a></div></section>
- <section><h2><img class="profile-heading-icon" src="${asset("icons/actions/settings.svg")}" alt="">Ajustes de cuenta</h2><button class="settings-row" data-action="logout"><img src="${asset("icons/account/sign-out-brown.svg")}" alt=""><span>Cerrar sesión</span><span class="settings-arrow" aria-hidden="true">›</span></button></section></div></div></div>`;
+ return `<div class="profile-page">${nav("profile")}
+ <main class="profile-stage">
+  <img class="profile-spread-art" src="${asset("illustrations/bookworm-open-book-original.png")}" alt="" aria-hidden="true">
+  <section class="profile-left">
+   <img src="${asset("avatars/reader-profile.png")}" alt="Avatar de perfil">
+   <h1>${esc(p.name)}</h1><u>@${esc(p.email.split("@")[0])}</u>
+   <blockquote>“La mente es el lugar al que siempre puedes recurrir para tener grandes ideas”</blockquote>
+  </section>
+  <div class="profile-right">
+   <div class="profile-title"><h1><img class="profile-heading-icon" src="${navIcon.user}" alt="">Mi perfil</h1><a href="${pageUrls["edit-profile"]}" data-go="edit-profile"><img src="${asset("icons/actions/edit-light.svg")}" alt="">Editar perfil</a></div>
+   <section><h2><img class="profile-heading-icon" src="${navIcon.personalInfo}" alt="">Información personal</h2><dl><dt>Nombre:</dt><dd>${esc(p.name)}</dd><dt>Correo electrónico:</dt><dd>${esc(p.email)}</dd><dt>Fecha de registro:</dt><dd>${esc(p.registeredAt ? new Date(p.registeredAt).toLocaleDateString("es-ES") : "—")}</dd></dl></section>
+   <section><h2><img class="profile-heading-icon" src="${navIcon.reading}" alt="">Preferencias de lectura</h2><p>Géneros de interés</p><div class="genre-tags">${p.genres.map(g=>`<span>${esc(g)}</span>`).join("")}<a class="genre-add" href="${pageUrls["edit-profile"]}" data-go="edit-profile"><img src="${asset("icons/actions/plus.svg")}" alt="">Añadir</a></div></section>
+   <section><h2><img class="profile-heading-icon" src="${navIcon.settings}" alt="">Ajustes de cuenta</h2><button class="settings-row" data-action="logout"><img src="${navIcon.signOut}" alt=""><span>Cerrar sesión</span><span class="settings-arrow" aria-hidden="true">›</span></button></section>
+  </div>
+ </main></div>`;
 }
 function editProfile() {
  const p=state.profile;
- return `<div class="profile-page"><img class="profile-bg" src="${asset("backgrounds/profile-open-book.jpg")}" alt="">${nav("profile")}<div class="profile-book">
- <div class="profile-left"><img src="${asset("avatars/reader-profile.png")}" alt=""><h1>${esc(p.name)}</h1><u>@${esc(p.email.split("@")[0])}</u><blockquote>“La mente es el lugar al que siempre puedes recurrir para tener grandes ideas”</blockquote></div>
- <div class="profile-right edit"><div class="profile-title"><h1><img class="profile-heading-icon" src="${navIcon.user}" alt="">Mi perfil</h1></div><section><h2><img class="profile-heading-icon" src="${navIcon.user}" alt="">Información personal</h2><label class="form-label">Nombre<input class="form-control" id="profile-name" value="${esc(p.name)}" maxlength="100"></label><label class="form-label">Correo electrónico<input class="form-control" id="profile-email" value="${esc(p.email)}" readonly></label><small>Fecha de registro: ${esc(p.registeredAt ? new Date(p.registeredAt).toLocaleDateString("es-ES") : "—")}</small></section>
- <section><h2><img class="profile-heading-icon" src="${asset("icons/books/open-book-brown.svg")}" alt="">Preferencias de lectura</h2><p>Géneros de interés</p><div class="genre-tags">${p.genres.map((g,i)=>`<span>${esc(g)} <button data-remove-genre="${i}">×</button></span>`).join("")}<button data-action="add-genre">＋ Añadir</button></div></section>
- <div class="edit-actions"><button data-action="save-profile">Guardar cambios</button><a href="${pageUrls.profile}" data-go="profile">Cancelar</a></div></div></div></div>`;
+ return `<div class="profile-page">${nav("profile")}
+ <main class="profile-stage profile-edit-stage">
+  <img class="profile-spread-art" src="${asset("illustrations/bookworm-open-book-original.png")}" alt="" aria-hidden="true">
+  <section class="profile-left">
+   <img src="${asset("avatars/reader-profile.png")}" alt="Avatar de perfil">
+   <h1>${esc(p.name)}</h1><u>@${esc(p.email.split("@")[0])}</u>
+   <blockquote>“La mente es el lugar al que siempre puedes recurrir para tener grandes ideas”</blockquote>
+  </section>
+  <div class="profile-right edit">
+   <div class="profile-title"><h1><img class="profile-heading-icon" src="${navIcon.user}" alt="">Editar perfil</h1></div>
+   <section><h2><img class="profile-heading-icon" src="${navIcon.personalInfo}" alt="">Información personal</h2><label class="form-label">Nombre<input class="form-control" id="profile-name" value="${esc(p.name)}" maxlength="100"></label><label class="form-label">Correo electrónico<input class="form-control" id="profile-email" value="${esc(p.email)}" readonly></label><small>Fecha de registro: ${esc(p.registeredAt ? new Date(p.registeredAt).toLocaleDateString("es-ES") : "—")}</small></section>
+   <section><h2><img class="profile-heading-icon" src="${navIcon.reading}" alt="">Preferencias de lectura</h2><p>Géneros de interés</p><div class="genre-tags">${p.genres.map((g,i)=>`<span>${esc(g)} <button data-remove-genre="${i}">×</button></span>`).join("")}<button data-action="add-genre">＋ Añadir</button></div></section>
+   <div class="edit-actions"><button data-action="save-profile">Guardar cambios</button><a href="${pageUrls.profile}" data-go="profile">Cancelar</a></div>
+  </div>
+ </main></div>`;
 }
 function modal() {
  const b=state.selectedBook; if(!b)return "";
@@ -182,6 +244,7 @@ function modal() {
 }
 function overlays() {
  return `${state.searchOpen?`<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="search-title"><button class="overlay-backdrop" data-action="close-search" aria-label="Cerrar"></button><div class="search-modal"><button class="close-button" data-action="close-search" aria-label="Cerrar">×</button><h2 id="search-title">Busca tu próxima lectura</h2><input class="form-control" id="global-search" autofocus value="${esc(state.search)}" placeholder="Título o autor…"><div class="search-results">${books.filter(b=>(b.title+" "+b.author+" "+b.genre).toLowerCase().includes(state.search.toLowerCase())).map(b=>`<button data-book="${esc(b.title)}"><img src="${esc(b.cover)}" alt=""><span><strong>${esc(b.title)}</strong><small>${esc(b.author)}</small></span></button>`).join("")}</div></div></div>`:""}
+ ${state.pendingReturn?`<div class="return-confirm-backdrop" role="presentation"><section class="return-confirm" role="dialog" aria-modal="true" aria-labelledby="return-confirm-title"><span class="return-confirm-kicker">BOOKWORM · MIS PRÉSTAMOS</span><h2 id="return-confirm-title">Confirmar devolución</h2><p>¿Quieres devolver este libro? Se actualizará tu historial y el ejemplar volverá a estar disponible.</p><div class="return-confirm-book"><span class="return-confirm-mark">✦</span><div><strong>${esc(state.pendingReturn.title)}</strong><small>${esc(state.pendingReturn.author)}</small></div></div><div class="return-confirm-actions"><button type="button" data-action="confirm-return">Sí, devolver libro</button><button type="button" class="secondary" data-action="cancel-return">Cancelar</button></div></section></div>`:""}
  ${state.notice?`<div class="toast" role="status"><span>${esc(state.notice)}</span><button data-action="close-toast">×</button></div>`:""}`;
 }
 function render() {
@@ -230,7 +293,7 @@ async function loadPageData() {
     if (state.page === "loans") {
       const result = await apiRequest("loans");
       state.loans = result.items.map(loan=>({
-        id:loan.id,
+        id:String(loan.id),
         title:loan.ejemplares?.documentos?.title || "Documento",
         author:loan.ejemplares?.documentos?.author || "",
         status:loan.status,
@@ -261,14 +324,35 @@ async function requestLoan(copyId) {
   }
 }
 
-async function returnLoan(loan) {
+function returnLoan(loan) {
+  if (!loan || loan.status !== "active") return;
+  state.pendingReturn = loan;
+  render();
+  document.querySelector("[data-action=confirm-return]")?.focus();
+}
+
+async function confirmReturnLoan() {
+  const loan = state.pendingReturn;
+  if (!loan) return;
+  const button = app.querySelector(`[data-return="${String(loan.id)}"]`);
+  if (button?.disabled) return;
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Devolviendo…";
+    button.setAttribute("aria-busy", "true");
+  }
+  state.pendingReturn = null;
+  render();
   try {
-    await apiRequest("return-loan",{loanId:loan.id});
-    state.loans = [];
+    const result = await apiRequest("return-loan", {loanId: loan.id});
+    if (String(result.loanId) !== String(loan.id)) {
+      throw new Error("El servidor no ha confirmado la devolución del préstamo.");
+    }
     await loadPageData();
-    notify("El préstamo se ha marcado como devuelto.");
+    notify("El préstamo se ha devuelto y el ejemplar vuelve a estar disponible.");
   } catch (error) {
-    notify(error.message);
+    await loadPageData();
+    notify(error.message || "No se ha podido devolver el préstamo. Inténtalo de nuevo.");
   }
 }
 
@@ -318,7 +402,7 @@ app.addEventListener("click", e=>{
  const bookBtn=e.target.closest("[data-book]"); if(bookBtn){state.selectedBook=books.find(b=>b.title===bookBtn.dataset.book)||null;state.searchOpen=false;render();return;}
  const genre=e.target.closest("[data-genre]"); if(genre){state.catalogGenre=genre.dataset.genre;render();return;}
  const category=e.target.closest("[data-category]"); if(category){state.catalogCategory=category.dataset.category;render();return;}
- const ret=e.target.closest("[data-return]"); if(ret){const loan=state.loans.find(item=>item.id===ret.dataset.return);if(loan)void returnLoan(loan);return;}
+ const ret=e.target.closest("[data-return]"); if(ret){const loan=state.loans.find(item=>String(item.id)===String(ret.dataset.return));if(loan)void returnLoan(loan);return;}
  const renew=e.target.closest("[data-renew]"); if(renew){const loan=state.loans.find(item=>String(item.id)===renew.dataset.renew);if(loan)void renewLoan(loan);return;}
  const remove=e.target.closest("[data-remove-genre]"); if(remove){const genres=state.profile.genres.filter((_,index)=>index!==Number(remove.dataset.removeGenre));void savePreferences(genres);return;}
  const action=e.target.closest("[data-action]")?.dataset.action;
@@ -326,10 +410,28 @@ app.addEventListener("click", e=>{
  if(action!=="toggle-menu" && e.target.closest(".brand-nav"))setMenuOpen(false);
  switch(action){
   case "toggle-menu": setMenuOpen(!state.menuOpen);break;
+  case "open-feature-book": {
+    const popup=document.getElementById("feature-book-popup");
+    popup?.classList.add("is-open");
+    popup?.setAttribute("aria-hidden","false");
+    document.body.classList.add("book-popup-open");
+    popup?.querySelector(".feature-popup-close")?.focus();
+    break;
+  }
+  case "close-feature-book": {
+    const popup=document.getElementById("feature-book-popup");
+    popup?.classList.remove("is-open");
+    popup?.setAttribute("aria-hidden","true");
+    document.body.classList.remove("book-popup-open");
+    document.querySelector(".library-floating-book")?.focus();
+    break;
+  }
   case "open-search": state.searchOpen=true;render();setTimeout(()=>document.getElementById("global-search")?.focus(),0);break;
   case "close-search": state.searchOpen=false;render();break;
   case "close-modal": if(e.target.closest(".book-modal")&&!e.target.closest(".modal-close"))break;state.selectedBook=null;render();break;
   case "request-book": if(!state.loggedIn){state.selectedBook=null;go("login");}else if(state.selectedBook?.copyId){void requestLoan(state.selectedBook.copyId);}else{state.selectedBook=null;notify("Este libro no tiene un ejemplar disponible para solicitar.");}break;
+  case "confirm-return": void confirmReturnLoan();break;
+  case "cancel-return": state.pendingReturn=null;render();break;
   case "close-toast": state.notice="";render();break;
   case "reset-filters": state.catalogGenre="Todos los géneros";state.catalogCategory="Todos";render();break;
   case "clear-genre": state.catalogGenre="Todos los géneros";render();break;
@@ -346,6 +448,14 @@ app.addEventListener("click", e=>{
 app.addEventListener("input",e=>{if(e.target.id==="global-search"){const pos=e.target.selectionStart;state.search=e.target.value;render();const n=document.getElementById("global-search");n?.focus();n?.setSelectionRange(pos,pos);}});
 app.addEventListener("submit",async e=>{
  e.preventDefault();
+ if(e.target.id==="newsletter-form"){
+  const input=e.target.elements.email;
+  const feedback=document.getElementById("newsletter-feedback");
+  if(!input?.checkValidity()){input?.reportValidity();return;}
+  if(feedback)feedback.textContent="¡Gracias! Tu correo es válido. La suscripción se simula en esta versión universitaria.";
+  e.target.reset();
+  return;
+ }
  if(e.target.id==="login-form"){
   const fd=new FormData(e.target),email=String(fd.get("email")||""),password=String(fd.get("password")||"");
   const err=document.getElementById("login-error");
@@ -380,7 +490,7 @@ app.addEventListener("submit",async e=>{
   document.getElementById("signup-message").textContent=msg;
  }
 });
-app.addEventListener("keydown",e=>{if(e.key==="Escape"){state.searchOpen=false;state.selectedBook=null;setMenuOpen(false);render();}});
+app.addEventListener("keydown",e=>{if(e.key==="Escape"){state.searchOpen=false;state.selectedBook=null;state.pendingReturn=null;document.getElementById("feature-book-popup")?.classList.remove("is-open");document.getElementById("feature-book-popup")?.setAttribute("aria-hidden","true");document.body.classList.remove("book-popup-open");setMenuOpen(false);render();}});
 if (app.dataset.serverRendered !== "true") render();
 if (["home","catalog","loans"].includes(state.page)) void loadPageData();
 
